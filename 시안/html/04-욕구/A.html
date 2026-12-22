@@ -1,0 +1,26 @@
+<style>
+.da-time{font-family:var(--font-mono);color:rgb(var(--c-fg-5));font-size:15px}
+.da-row{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:14px 0;align-items:baseline}
+.da-tl{position:relative;padding-left:0}
+.da-row .t{font-size:clamp(18px,1.6vw,22px);color:rgb(var(--c-fg-2));font-weight:500;letter-spacing:-.02em}
+.da-row.done .t{color:rgb(var(--c-mint));font-weight:700}
+.da-row.wake{margin-top:28px}
+.da-row.wake .t{font-size:clamp(26px,2.6vw,36px);font-weight:800;color:#fff;letter-spacing:-.035em}
+</style>
+<h2 class="text-3xl font-black leading-tight tracking-tight sm:text-5xl">만약 당신에게도<br />AI 직원이 생긴다면?</h2>
+<div class="mt-16 grid items-start gap-12 md:grid-cols-[1fr_1fr] md:gap-20">
+  <div class="space-y-5 text-[15px] leading-relaxed text-fg-3 md:text-[17px] md:leading-[1.8]">
+    <p class="text-2xl font-bold leading-snug text-fg sm:text-3xl">제가 잠을 자는 동안에도<br />제가 만든 프로그램은 일을 합니다.</p>
+    <p>아침에 일어나면 인스타그램 릴스가 만들어져 있고,<br class="hidden md:block" /> 업로드까지 완료되어 있습니다.</p>
+    <p>매일 반복하던 업무를 대신 처리하고, 필요한 정보를 정리하고,<br class="hidden md:block" /> 제가 원하는 결과물을 만들어냅니다.</p>
+  </div>
+  <div class="da-tl">
+    <p class="mb-4 text-sm text-fg-4">어젯밤, 제가 자는 동안</p>
+    <div class="da-row"><span class="da-time">02:00</span><span class="t">오늘의 주제 수집</span></div>
+    <div class="da-row"><span class="da-time">02:14</span><span class="t">대본 3편 생성</span></div>
+    <div class="da-row"><span class="da-time">03:40</span><span class="t">음성 합성</span></div>
+    <div class="da-row"><span class="da-time">05:30</span><span class="t">릴스 렌더링 3/3</span></div>
+    <div class="da-row done"><span class="da-time">07:00</span><span class="t">인스타그램 업로드 완료</span></div>
+    <div class="da-row wake"><span class="da-time" style="color:rgb(var(--c-fg-3))">07:30</span><span class="t">기상. 오늘 할 일 없음.</span></div>
+  </div>
+</div>

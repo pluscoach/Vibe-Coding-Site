@@ -1,0 +1,18 @@
+<style>
+.mb-head{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:48px;align-items:end}
+.mb-head p{font-size:clamp(20px,2vw,28px);font-weight:800}
+.mb-head small{display:block;font-size:14px;font-weight:500;color:rgb(var(--c-fg-4));margin-bottom:6px}
+.mb-row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding:20px 0;border-top:1px solid rgb(var(--c-fg)/.08)}
+.mb-row:first-of-type{margin-top:20px}
+.mb-k{font-size:15px;font-weight:700;color:rgb(var(--c-fg-3))}
+.mb-me{border-radius:14px;background:rgb(var(--c-mint)/.1);box-shadow:inset 0 0 0 1px rgb(var(--c-mint)/.35);padding:16px 18px;font-size:17px;font-weight:700;color:rgb(var(--c-fg))}
+.mb-ai{padding:16px 18px;font-size:16px;color:rgb(var(--c-fg-4))}
+@media(max-width:767px){.mb-head,.mb-row{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px}.mb-me{padding:12px;font-size:15px}.mb-ai{padding:12px 4px;font-size:14px}.mb-k{font-size:14px}}
+</style>
+<h3 class="text-2xl font-bold sm:text-3xl">개발보다, 관리자의 역량을 배웁니다.</h3>
+<div class="mb-head"><span></span><p class="text-mint"><small>여러분</small>관리자</p><p class="text-fg-3"><small>AI</small>개발자</p></div>
+<div class="mb-row"><p class="mb-k">지시</p><p class="mb-me">무엇을 만들지 말합니다</p><p class="mb-ai">코드를 작성합니다</p></div>
+<div class="mb-row"><p class="mb-k">기획</p><p class="mb-me">기능과 순서를 정합니다</p><p class="mb-ai">정한 순서대로 만듭니다</p></div>
+<div class="mb-row"><p class="mb-k">피드백</p><p class="mb-me">고칠 점을 짚어 줍니다</p><p class="mb-ai">바로 수정합니다</p></div>
+<div class="mb-row"><p class="mb-k">문제 해결</p><p class="mb-me">원인을 찾게 합니다</p><p class="mb-ai">오류를 고칩니다</p></div>
+<div class="mb-row"><p class="mb-k">검수</p><p class="mb-me">직접 써 보고 확인합니다</p><p class="mb-ai">결과물을 내놓습니다</p></div>

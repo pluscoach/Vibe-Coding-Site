@@ -1,0 +1,18 @@
+<style>
+.fl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:56px}
+.fl::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:rgb(var(--c-fg)/.12)}
+.fl li{position:relative;padding-top:36px}
+.fl li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:999px;background:rgb(var(--c-ink-2));border:2px solid rgb(var(--c-mint))}
+.fl .k{font-size:22px;font-weight:700;color:rgb(var(--c-fg))}
+.fl .d{margin-top:10px;font-size:15px;line-height:1.7;color:rgb(var(--c-fg-3))}
+@media(max-width:767px){.fl{grid-template-columns:1fr;gap:28px;padding-left:32px;margin-top:40px}.fl::before{left:7px;right:auto;top:8px;bottom:8px;width:1px;height:auto}.fl li{padding-top:0}.fl li::before{left:-32px;top:6px}.fl .k{font-size:19px}}
+</style>
+<h3 class="text-3xl font-bold leading-snug sm:text-4xl">하지만 저는 이런 것들을 할 수 있습니다.</h3>
+<ol class="fl">
+  <li><p class="k">설명</p><p class="d">내가 만들고 싶은 것을 구체적으로 설명합니다.</p></li>
+  <li><p class="k">설계</p><p class="d">필요한 기능과 작업 순서를 설계합니다.</p></li>
+  <li><p class="k">수정 요청</p><p class="d">디자인이 마음에 들지 않으면 수정을 요청합니다.</p></li>
+  <li><p class="k">해결</p><p class="d">오류가 발생하면 원인을 찾아 해결합니다.</p></li>
+  <li><p class="k">확인</p><p class="d">완성된 결과물이 제대로 작동하는지 확인합니다.</p></li>
+</ol>
+<p class="mt-16 text-center text-xl font-bold text-mint md:mt-20 md:text-2xl">이것이 제가 바이브 코딩을 활용하는 방법입니다.</p>

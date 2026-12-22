@@ -1,0 +1,27 @@
+<style>
+.ma{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.ma-chat{border-radius:24px;background:rgb(var(--c-fg)/.03);box-shadow:inset 0 0 0 1px rgb(var(--c-fg)/.08);padding:28px}
+.ma-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgb(var(--c-fg)/.06)}
+.ma-row:first-child{border-top:0}
+.ma-k{font-size:14px;font-weight:700;color:rgb(var(--c-mint));padding-top:10px}
+.ma-b{display:flex;flex-direction:column;gap:8px}
+.ma-me{align-self:flex-end;max-width:88%;border-radius:16px 16px 4px 16px;background:rgb(var(--c-mint));color:rgb(var(--c-ink));padding:10px 14px;font-size:15px;font-weight:600;line-height:1.5}
+.ma-ai{align-self:flex-start;max-width:88%;border-radius:16px 16px 16px 4px;background:rgb(var(--c-fg)/.08);color:rgb(var(--c-fg-2));padding:10px 14px;font-size:14px;line-height:1.5}
+.ma-who{display:flex;gap:16px;font-size:13px;color:rgb(var(--c-fg-4));margin-bottom:8px;justify-content:flex-end}
+.ma-who i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media(max-width:900px){.ma{grid-template-columns:1fr;gap:32px}.ma-chat{padding:18px}.ma-row{grid-template-columns:1fr;gap:8px}.ma-k{padding-top:0}}
+</style>
+<div class="ma">
+  <div>
+    <h3 class="text-2xl font-bold leading-snug sm:text-4xl">개발보다,<br />관리자의 역량을<br />배웁니다.</h3>
+    <p class="mt-6 text-[16px] leading-relaxed text-fg-3">코드는 한 줄도 쓰지 않습니다.<br />여러분이 하는 일은 오른쪽의 민트색 말풍선이 전부입니다.</p>
+  </div>
+  <div class="ma-chat">
+    <p class="ma-who"><span><i style="background:rgb(var(--c-mint))"></i>여러분</span><span><i style="background:rgb(var(--c-fg)/.3)"></i>AI 개발자</span></p>
+    <div class="ma-row"><p class="ma-k">지시</p><div class="ma-b"><p class="ma-me">꽃집 예약 페이지 만들어 줘. 날짜랑 꽃다발 고르면 예약되게.</p><p class="ma-ai">기본 화면을 만들었어요.</p></div></div>
+    <div class="ma-row"><p class="ma-k">기획</p><div class="ma-b"><p class="ma-me">결제는 빼고, 예약만 받자.</p><p class="ma-ai">예약 기능만 남겨 정리했어요.</p></div></div>
+    <div class="ma-row"><p class="ma-k">피드백</p><div class="ma-b"><p class="ma-me">버튼이 너무 작아. 키워 줘.</p><p class="ma-ai">버튼을 키웠어요.</p></div></div>
+    <div class="ma-row"><p class="ma-k">문제 해결</p><div class="ma-b"><p class="ma-me">날짜를 안 골라도 예약이 돼. 원인 찾아 줘.</p><p class="ma-ai">날짜 확인이 빠져 있었어요. 고쳤어요.</p></div></div>
+    <div class="ma-row"><p class="ma-k">검수</p><div class="ma-b"><p class="ma-me">처음부터 끝까지 직접 예약해 볼게.</p><p class="ma-ai">확인할 수 있게 준비해 둘게요.</p></div></div>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+:root{--ink:#0a0a0a;--ink2:#0e0e0f;--fg:#eef2ef;--fg3:#a3a7a4;--fg5:#585c59;--mint:#3df5c4}
+*{margin:0;box-sizing:border-box}html,body{background:var(--ink);color:var(--fg);font-family:'Pretendard Variable',sans-serif;overflow:hidden}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;word-break:keep-all}
+/* 앞 페이지: 문장 */
+.p1{background:var(--ink)}
+.p1 .s{font-size:clamp(26px,3.4vw,52px);font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--fg3)}
+.p1 .s b{color:var(--fg)}
+.p1 .s em{font-style:normal;color:var(--mint)}
+/* 넘어오는 페이지 */
+.p2{background:var(--ink2);box-shadow:0 -40px 80px rgb(0 0 0/.9)}
+.turning .p2{transform:translateY(42%);border-radius:28px 28px 0 0}
+.turning .p1{transform:scale(.94);filter:brightness(.45);border-radius:28px}
+/* 숫자 무대 */
+.nums{position:relative;width:100%;height:62vh;display:flex;align-items:center;justify-content:center}
+.one{font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--mint);font-size:min(58vh,46vw)}
+.one small{font-size:.22em;letter-spacing:0;margin-left:.06em}
+.side{position:absolute;bottom:4vh;display:flex;flex-direction:column;align-items:center}
+.side .v{font-weight:900;line-height:.9;letter-spacing:-.04em;color:var(--fg5);font-size:clamp(60px,9vw,150px)}
+.side .v small{font-size:.32em;margin-left:3px}
+.side .l{margin-top:10px;font-size:15px;color:var(--fg5)}
+.L{left:0}.R{right:0}
+.t{margin-top:4vh;font-size:clamp(26px,3vw,46px);font-weight:800}
+.ss{margin-top:14px;font-size:17px;color:var(--fg3)}
+.tag{margin-top:6px;font-size:16px;font-weight:700;color:var(--fg)}
+/* A: 좌우 끝에 붙음 */
+.A .L{left:0;transform:translateX(-12%)}.A .R{right:0;transform:translateX(12%)}
+/* B: 취소선, 1 뒤로 */
+.B .side{bottom:auto;top:50%;transform:translateY(-50%)}
+.B .side .v{position:relative;opacity:.55}.B .side .v::after{content:'';position:absolute;left:-4%;right:-4%;top:52%;height:6px;border-radius:3px;background:var(--mint);opacity:.8;transform:rotate(-8deg)}
+.B .L{left:2vw}.B .R{right:2vw}
+/* C: 민트 페이지 반전 */
+.C .p2{background:var(--mint);color:var(--ink)}
+.C .one{color:var(--ink)}
+.C .side .v,.C .side .l{color:rgb(10 10 10/.32)}
+.C .ss{color:rgb(10 10 10/.7)}.C .tag{color:var(--ink)}
+@media(max-width:767px){
+ .nums{height:56vh}.one{font-size:68vw}
+ .side{bottom:0}.side .v{font-size:15vw}.side .l{font-size:11px}
+ .A .L{transform:translateX(-18%)}.A .R{transform:translateX(18%)}
+ .B .side{top:auto;bottom:0;transform:none}
+ .t{font-size:26px}.ss{font-size:15px;padding:0 8px}
+}
+</style></head><body>
+<div class="stage" id="st">
+ <div class="pg p1"><p class="s">다른 강의는 <b>필요할 것 같은 것</b>을 가르칩니다.<br>하지만 2027년 AI 시대에는<br><em>내게 필요한 것을 스스로 만드는 사람</em>이<br>살아남습니다.</p></div>
+ <div class="pg p2">
+  <div class="nums">
+   <div class="side L"><p class="v">50<small>명</small></p><p class="l">한 번에 듣는 강의</p></div>
+   <p class="one">1<small>명</small></p>
+   <div class="side R"><p class="v">20<small>명</small></p><p class="l">소규모 강의</p></div>
+  </div>
+  <p class="tag">바이브 메이커</p>
+  <h3 class="t">딱 1명만 제대로 가르칩니다.</h3>
+  <p class="ss">20명, 50명이 아니라 단 한 명을 실전형 인재로 만듭니다.</p>
+ </div>
+</div>
+<script>const q=new URLSearchParams(location.search);document.getElementById('st').className='stage '+(q.get('v')||'A')+' '+(q.get('f')||'');if(q.get('f')==='front')document.querySelector('.p2').style.display='none'</script>
+</body></html>

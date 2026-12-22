@@ -1,0 +1,31 @@
+<style>
+.db-clock{font-family:var(--font-mono);font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(52px,5.6vw,96px);color:rgb(var(--c-fg-5));white-space:nowrap}
+.db-clock b{font-weight:500;color:rgb(var(--c-mint))}
+.db-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:72px}
+.db-bar{height:2px;background:rgb(var(--c-fg)/.08);border-radius:2px;overflow:hidden;margin-top:56px}
+.db-bar i{display:block;height:100%;width:100%;background:rgb(var(--c-mint))}
+.db-step .tm{font-family:var(--font-mono);font-size:13px;color:rgb(var(--c-fg-5))}
+.db-step .lb{margin-top:8px;font-size:16px;color:rgb(var(--c-fg-2));font-weight:500}
+.db-step.ok .lb{color:rgb(var(--c-mint));font-weight:700}
+@media(max-width:767px){.db-steps{grid-template-columns:1fr 1fr;gap:20px}}
+</style>
+<h2 class="text-3xl font-black leading-tight tracking-tight sm:text-5xl">만약 당신에게도<br />AI 직원이 생긴다면?</h2>
+<div class="mt-16 grid items-end gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+  <div>
+    <p class="text-sm text-fg-4">제가 잠든 시간</p>
+    <p class="db-clock mt-3">02:00<span style="opacity:.5"> → </span><b>07:30</b></p>
+  </div>
+  <div class="space-y-5 text-[15px] leading-relaxed text-fg-3 md:text-[17px] md:leading-[1.8]">
+    <p class="text-2xl font-bold leading-snug text-fg sm:text-3xl">제가 잠을 자는 동안에도<br />제가 만든 프로그램은 일을 합니다.</p>
+    <p>아침에 일어나면 인스타그램 릴스가 만들어져 있고, 업로드까지 완료되어 있습니다.</p>
+  </div>
+</div>
+<div class="db-bar"><i></i></div>
+<div class="db-steps" style="margin-top:24px">
+  <div class="db-step"><p class="tm">02:00</p><p class="lb">주제 수집</p></div>
+  <div class="db-step"><p class="tm">02:14</p><p class="lb">대본 3편 생성</p></div>
+  <div class="db-step"><p class="tm">03:40</p><p class="lb">음성 합성</p></div>
+  <div class="db-step"><p class="tm">05:30</p><p class="lb">릴스 렌더링</p></div>
+  <div class="db-step ok"><p class="tm">07:00</p><p class="lb">업로드 완료</p></div>
+</div>
+<p class="mt-14 text-[15px] text-fg-3 md:text-[17px]">매일 반복하던 업무를 대신 처리하고, 필요한 정보를 정리하고, 제가 원하는 결과물을 만들어냅니다.</p>

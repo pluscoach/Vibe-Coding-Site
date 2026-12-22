@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIBE MAKER · AI 직원</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f5f5f5;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.04em;word-break:keep-all;--vibe-accent:#40eac0}
+main{max-width:1200px;width:90%;margin:auto;padding:7vh 0}
+section,nav,aside{display:flex;align-items:center;justify-content:space-between}
+section{gap:5%}.copy{width:44%}vibe-work{width:51%}
+h1{font-size:clamp(32px,3.55vw,54px);line-height:1.23;margin:0 0 42px;letter-spacing:-.055em}
+span{color:var(--vibe-accent)}h2{font-size:clamp(22px,2.1vw,31px);margin:0 0 22px;line-height:1.4}
+p{color:#bbbcc3;font-size:clamp(15px,1.28vw,18px);line-height:1.8;margin:0}
+aside{border-top:1px solid #303033;padding-top:30px;margin-top:52px;gap:24px;flex-wrap:wrap}
+h3{font-size:clamp(20px,1.8vw,26px);margin:0}
+nav{gap:9px;flex-wrap:wrap}button{font:inherit;font-size:15px;background:none;color:inherit;border:1px solid #414145;border-radius:40px;padding:11px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--vibe-accent);color:#071212;border-color:transparent;font-weight:700}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:930px){main{max-width:600px;padding:42px 0}section,aside{display:contents}main{display:flex;flex-direction:column;align-items:stretch;gap:20px}.copy,vibe-work{width:100%}vibe-work{order:4}h1{margin-bottom:25px}h2{margin-bottom:12px}h3{margin-top:10px;border-top:1px solid #333;padding-top:20px}nav{display:grid;grid-template-columns:1fr 1fr}button{font-size:14px;padding:10px 4px}}
+</style>
+<main><section><div class="copy"><h1>만약 당신에게도<br><span>AI 직원</span>이 생긴다면?</h1><h2></h2><p></p></div><vibe-work></vibe-work></section>
+<aside><h3>여러분은 어떤 일을 맡기고 싶으신가요?</h3><nav aria-label="시연 선택"><button>콘텐츠 제작</button><button>업무 자동화</button><button>나만의 서비스</button><button>개인 맞춤형 AI</button></nav></aside></main>
+<script src="panel.js"></script>
+<script>
+const copy=[
+['제가 잠든 사이에도<br>릴스 3편이 올라갑니다.','주제 선정부터 대본 작성, 편집과 업로드까지.<br>아침에는 완성된 릴스만 확인합니다.'],
+['매주 월요일 아침,<br>주문 보고서가 도착합니다.','한 주간의 주문을 요일별로 정리하고<br>지난주와 비교해 변화를 알려줍니다.'],
+['촬영 예약을 받는 페이지를<br>직접 만들 수 있습니다.','고객이 원하는 날짜를 선택하면<br>예약 가능한 시간만 보여줍니다.'],
+['오늘 무엇부터 할지<br>AI 비서가 정리해 줍니다.','캘린더와 메일을 함께 확인하고<br>첫 일정에 필요한 준비물을 알려줍니다.']]
+const buttons=document.querySelectorAll('nav button')
+function select(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ document.querySelector('h2').innerHTML=copy[i][0]
+ document.querySelector('p').innerHTML=copy[i][1]
+ document.querySelector('vibe-work').setAttribute('mode',i)
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+select(0)
+</script></html>
