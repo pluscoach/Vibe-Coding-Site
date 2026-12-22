@@ -231,11 +231,47 @@
           <!-- 우측: 거대 5 outline + 시너지 텍스트 -->
           <div class="relative min-h-[260px] md:min-h-[400px] lg:min-h-[500px] flex items-center justify-center lg:justify-start">
 
-            <!-- 거대 5 outline -->
-            <div class="font-black leading-none select-none pointer-events-none text-[200px] sm:text-[300px] md:text-[420px] lg:text-[560px] xl:text-[640px]"
-                 style="-webkit-text-stroke: 2px rgba(255,255,255,0.25); color: transparent; font-family: 'Pretendard', sans-serif;"
-                 aria-hidden="true">
-              5
+            <!-- 거대 5 시각 영역 (사이즈 축소 + 오른쪽 페이드 마스크) -->
+            <div class="relative flex items-center justify-center select-none pointer-events-none" aria-hidden="true"
+                 style="mask-image: linear-gradient(to right, black 0%, black 60%, rgba(0,0,0,0.35) 100%); -webkit-mask-image: linear-gradient(to right, black 0%, black 60%, rgba(0,0,0,0.35) 100%);">
+
+              <!-- 1. 빛 후광 (radial gradient blur) -->
+              <div class="absolute rounded-full w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[440px] md:h-[440px] lg:w-[560px] lg:h-[560px] xl:w-[640px] xl:h-[640px]"
+                   style="background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 35%, transparent 70%); filter: blur(8px);"></div>
+
+              <!-- 2. 동심원 SVG (3겹 subtle) -->
+              <svg class="absolute w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[440px] md:h-[440px] lg:w-[560px] lg:h-[560px] xl:w-[640px] xl:h-[640px]"
+                   viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.12" />
+                <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.08" />
+                <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.06" />
+              </svg>
+
+              <!-- 3-1. 5 outline 가장 흐림 + 큰 stroke (depth 뒤) -->
+              <div class="absolute font-black leading-none text-[160px] sm:text-[240px] md:text-[340px] lg:text-[460px] xl:text-[520px]"
+                   style="-webkit-text-stroke: 5px rgba(255,255,255,0.04); color: transparent; font-family: 'Pretendard', sans-serif;">
+                5
+              </div>
+
+              <!-- 3-2. 5 outline 중간 stroke (depth 중간) -->
+              <div class="absolute font-black leading-none text-[160px] sm:text-[240px] md:text-[340px] lg:text-[460px] xl:text-[520px]"
+                   style="-webkit-text-stroke: 2px rgba(255,255,255,0.14); color: transparent; font-family: 'Pretendard', sans-serif;">
+                5
+              </div>
+
+              <!-- 3-3. 5 outline 또렷 + 얇은 stroke (depth 앞) -->
+              <div class="relative font-black leading-none text-[160px] sm:text-[240px] md:text-[340px] lg:text-[460px] xl:text-[520px]"
+                   style="-webkit-text-stroke: 1px rgba(255,255,255,0.4); color: transparent; font-family: 'Pretendard', sans-serif;">
+                5
+              </div>
+
+              <!-- 4. 작은 별 ✦ · 점 흩뿌림 -->
+              <div class="absolute top-[15%] right-[10%] text-white/50 text-base md:text-lg">✦</div>
+              <div class="absolute top-[35%] left-[5%] text-white/30 text-xs md:text-sm">·</div>
+              <div class="absolute bottom-[20%] right-[20%] text-white/40 text-sm md:text-base">✦</div>
+              <div class="absolute bottom-[8%] left-[15%] text-white/25 text-xs">·</div>
+              <div class="absolute top-[55%] right-[5%] text-white/30 text-xs">·</div>
+
             </div>
 
             <!-- 시너지 텍스트 (모바일: 5 아래 / lg: 5 우측 absolute) -->
@@ -1206,6 +1242,37 @@
 
       </div>
     </section>
+
+    <!-- [14] 푸터 - 사업자 정보 -->
+    <footer class="bg-black text-white/70">
+      <div class="mx-auto max-w-6xl px-6 md:px-8 py-16 md:py-20">
+
+        <p class="text-white font-bold tracking-tight text-lg md:text-xl mb-8">VIBE MAKER</p>
+
+        <p class="text-sm md:text-base font-semibold text-white mb-4">바이브 메이커</p>
+
+        <div class="space-y-2 text-sm md:text-base leading-relaxed">
+          <p>서울특별시 관악구 남부순환로 1921-1, 401-A4호 (봉천동, 범산빌딩)</p>
+          <p>
+            <span>대표자: 오준석</span>
+            <span class="mx-3 text-white/30">|</span>
+            <span>사업자등록번호: 850-38-01085</span>
+          </p>
+          <p>통신판매업 신고번호: 제 2026-서울관악-1164 호</p>
+          <p>대표번호: <a href="tel:0504-2011-0469" class="hover:text-white transition">0504-2011-0469</a></p>
+          <p>이메일: <a href="mailto:vibemaker001@gmail.com" class="underline hover:text-white transition">vibemaker001@gmail.com</a></p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <a href="privacy.html" class="hover:text-white transition">개인정보처리방침</a>
+          <span class="text-white/20" aria-hidden="true">|</span>
+          <a href="terms.html" class="hover:text-white transition">이용약관</a>
+          <span class="text-white/20" aria-hidden="true">|</span>
+          <a href="refund.html" class="hover:text-white transition">환불정책</a>
+        </div>
+
+      </div>
+    </footer>
 
   </main>
 

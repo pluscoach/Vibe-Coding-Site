@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>바이브 코딩 입문 강좌 — 시안 (01~03)</title>
+
+  <!-- Pretendard (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <!-- JetBrains Mono (CDN): 섹션 번호, 촬영 정보, 로그 문구 전용 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
+
+  <!-- Tailwind CSS (CDN, 빌드 없음) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ink: { DEFAULT: '#0A0A0A', card: '#141414', line: '#262626' },
+            mint: { DEFAULT: '#3DF5C4', dim: '#1F7A63' },
+            paper: { DEFAULT: '#EFEBE3', line: '#D9D3C7', ink: '#1A1917' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body { -webkit-font-smoothing: antialiased; }
+
+    /* 스크롤 등장 */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    /* 02 스토리: 사진이 컬러에서 흑백으로 바래는 연출 */
+    .fade-photo { filter: saturate(1) contrast(1); transition: filter 2.4s ease; }
+    .fade-photo.is-in { filter: saturate(0) contrast(1.1) brightness(.92); }
+
+    /* 필름 스트립 구멍 */
+    .sprockets {
+      background-image: radial-gradient(circle, #EFEBE3 38%, transparent 40%);
+      background-size: 22px 14px;
+      background-repeat: repeat-x;
+      background-position: 6px center;
+    }
+
+    /* 01 메인: 3D 코드 패널 (실제 3D 이미지로 교체 예정) */
+    .panel-3d { transform: perspective(1400px) rotateY(-18deg) rotateX(8deg); transform-style: preserve-3d; }
+    .panel-glow { box-shadow: 0 0 0 1px rgba(61,245,196,.25), 0 40px 120px -20px rgba(61,245,196,.25); }
+
+    /* 터미널 커서 */
+    .cursor::after { content: '_'; margin-left: 2px; color: #3DF5C4; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* 04 밤샘 로그: 한 줄씩 찍힘 */
+    .log .log-line { opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s ease; }
+    .log.is-in .log-line { opacity: 1; transform: none; }
+
+    /* 05 취소선이 그어지는 연출 */
+    .strike {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat; background-position: 0 55%; background-size: 0% 2px;
+      transition: background-size .8s ease .2s, color .8s ease .2s;
+    }
+    .is-in .strike { background-size: 100% 2px; color: #525252; }
+    .light-up { color: #525252; transition: color .8s ease .9s; }
+    .is-in .light-up { color: #3DF5C4; }
+
+    /* 08 주차 숫자 외곽선 */
+    .outline-num { -webkit-text-stroke: 1.5px rgba(255,255,255,.35); color: transparent; }
+    details[open] .outline-num { -webkit-text-stroke-color: #3DF5C4; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .acc-icon { transform: rotate(45deg); }
+
+    /* 04 탭 */
+    .tab[aria-selected="true"] { background: #3DF5C4; color: #0A0A0A; border-color: #3DF5C4; }
+
+    /* 06 단계 */
+    .step[aria-current="true"] .step-dot { background: #3DF5C4; border-color: #3DF5C4; color: #0A0A0A; }
+    .step[aria-current="true"] .step-label { color: #fff; }
+
+    /* 10 체크리스트 */
+    .check input:checked + .box { background: #3DF5C4; border-color: #3DF5C4; }
+    .check input:checked + .box svg { opacity: 1; }
+    .check input:checked ~ .label { color: #fff; }
+    .check input:focus-visible + .box { outline: 2px solid #3DF5C4; outline-offset: 2px; }
+
+    /* 모바일 하단 고정 신청 바 */
+    #sticky-cta { transform: translateY(110%); transition: transform .4s ease; }
+    #sticky-cta.show { transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .fade-photo, .log .log-line { transition: none; opacity: 1; transform: none; }
+      .strike, .light-up { transition: none; }
+      .cursor::after { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-white font-sans break-keep">
+
+  <!-- 헤더 -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-ink/70 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
+      <span class="text-sm font-black tracking-[0.2em]">VIBE MAKER</span>
+      <a href="#curriculum" class="rounded-full border border-white/15 px-4 py-1.5 text-xs text-neutral-300 transition hover:border-mint hover:text-mint">커리큘럼 살펴보기</a>
+    </div>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- 01 메인 -->
+  <!-- ===================================================== -->
+  <section id="hero" class="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-32">
+    <!-- 배경 격자 -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
+         style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.1fr_1fr]">
+      <!-- 카피 -->
+      <div>
+        <p class="font-mono text-xs tracking-widest text-neutral-500">01 / 12</p>
+
+        <p class="reveal mt-8 text-lg text-neutral-400 md:text-xl">1년 전, 저는 사진작가였습니다.</p>
+
+        <h1 class="reveal mt-4 text-[44px] font-black leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
+          지금은 AI와 함께<br />
+          <span class="text-mint">3</span>개의 사업을<br />
+          운영하고 있습니다.
+        </h1>
+
+        <p class="reveal mt-8 max-w-md text-[15px] leading-relaxed text-neutral-400 md:text-base">
+          코딩을 배운 적도, 개발자로 일한 적도 없습니다.<br class="hidden sm:block" />
+          제가 배운 것은 AI에게 원하는 것을 정확하게 설명하고,
+          원하는 결과를 만들어내는 방법이었습니다.
+        </p>
+
+        <div class="reveal mt-12 border-t border-ink-line pt-8">
+          <p class="font-mono text-xs tracking-widest text-mint">VIBE CODING 101</p>
+          <p class="mt-2 text-2xl font-bold">바이브 코딩 입문 강좌</p>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs text-neutral-300">
+            <li class="rounded-full border border-white/15 px-3 py-1">4주 완성</li>
+            <li class="rounded-full border border-white/15 px-3 py-1">비전공자 대상</li>
+            <li class="rounded-full border border-white/15 px-3 py-1">실습 중심</li>
+          </ul>
+          <a href="#curriculum" class="mt-8 inline-flex items-center gap-2 rounded-full border border-mint px-6 py-3 text-sm font-semibold text-mint transition hover:bg-mint hover:text-ink">
+            커리큘럼 살펴보기 <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D 비주얼: 실제 3D 코딩 이미지 준비되면 이 div 전체를 <img src="assets/images/hero-3d.png"> 로 교체 -->
+      <div class="reveal relative hidden md:block" aria-hidden="true">
+        <div class="absolute -inset-10 rounded-full bg-mint/10 blur-3xl"></div>
+        <div class="panel-3d panel-glow relative rounded-2xl border border-white/10 bg-ink-card/90 p-6 font-mono text-[13px] leading-7">
+          <div class="mb-4 flex gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+          </div>
+          <p class="text-neutral-500">&gt; 나: 매일 아침 릴스를 자동으로 만들어서 올려줘</p>
+          <p class="text-neutral-300">&gt; AI: 작업 순서를 먼저 설계할게요.</p>
+          <p class="mt-3 text-neutral-500">  1. 대본 생성</p>
+          <p class="text-neutral-500">  2. 영상 렌더링</p>
+          <p class="text-neutral-500">  3. 인스타그램 업로드</p>
+          <p class="mt-3"><span class="text-mint">✓</span> <span class="text-neutral-300">reels_auto.py 생성 완료</span></p>
+          <p><span class="text-mint">✓</span> <span class="text-neutral-300">스케줄 등록: 매일 05:00</span></p>
+          <p class="cursor mt-3 text-neutral-400">$ run</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 02 스토리 (과거 = 밝은 종이 톤 → 끝에서 검정으로 전환) -->
+  <!-- ===================================================== -->
+  <section id="story" class="bg-paper text-paper-ink">
+    <div class="mx-auto max-w-6xl px-5 pt-24 pb-16 md:pt-32">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">02 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        저 역시 AI가<br />두려웠습니다.
+      </h2>
+
+      <!-- 필름 스트립: 사진작가 시절 사진 3장으로 교체 -->
+      <div class="reveal mt-14 overflow-hidden rounded-sm bg-[#1A1917] py-3">
+        <div class="sprockets h-3.5"></div>
+        <div class="grid grid-cols-3 gap-2 px-2 py-3 sm:gap-3 sm:px-3">
+          <figure>
+            <div class="fade-photo aspect-[3/2] bg-gradient-to-br from-amber-300 via-rose-400 to-sky-600"></div>
+            <figcaption class="mt-2 truncate whitespace-nowrap font-mono text-[8px] text-neutral-500 sm:text-[11px]">f/2.8  1/125s  ISO 400</figcaption>
+          </figure>
+          <figure>
+            <div class="fade-photo aspect-[3/2] bg-gradient-to-br from-emerald-300 via-teal-500 to-indigo-700"></div>
+            <figcaption class="mt-2 truncate whitespace-nowrap font-mono text-[8px] text-neutral-500 sm:text-[11px]">f/1.8  1/250s  ISO 200</figcaption>
+          </figure>
+          <figure>
+            <div class="fade-photo aspect-[3/2] bg-gradient-to-br from-orange-300 via-red-400 to-purple-700"></div>
+            <figcaption class="mt-2 truncate whitespace-nowrap font-mono text-[8px] text-neutral-500 sm:text-[11px]">f/4.0  1/60s  ISO 800</figcaption>
+          </figure>
+        </div>
+        <div class="sprockets h-3.5"></div>
+      </div>
+      <p class="mt-3 font-mono text-[11px] text-neutral-500">사진작가 시절 작업 사진 (교체 예정)</p>
+
+      <!-- 본문 -->
+      <div class="mt-20 grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
+        <p class="reveal text-2xl font-bold leading-snug sm:text-3xl">
+          열심히 쌓아온 기술이<br />
+          한순간에 가치가 없어질 수도<br />
+          있겠다는 생각이 들었습니다.
+        </p>
+        <div class="reveal space-y-5 text-[15px] leading-relaxed text-neutral-700 md:text-base md:pt-2">
+          <p>사진 한 장을 완성하기 위해 촬영하고, 보정하고, 수많은 시간을 투자했던 저에게 AI의 발전 속도는 굉장한 위협이었습니다.</p>
+          <p>어제까지 제가 몇 시간씩 걸려 하던 일을 AI는 <strong class="font-bold text-paper-ink">단 몇 초 만에</strong> 만들어내고 있었습니다.</p>
+          <p>그래서 고민했습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 두 갈래 질문: 종이 → 검정 전환 -->
+    <div class="bg-gradient-to-b from-paper via-[#3a3833] to-ink">
+      <div class="mx-auto max-w-6xl px-5 py-28 md:py-40">
+        <p class="reveal text-3xl font-black leading-tight text-paper-ink/40 sm:text-5xl lg:text-6xl">
+          이 변화를 두려워하며<br />살아갈 것인가.
+        </p>
+        <p class="reveal mt-16 text-right text-3xl font-black leading-tight text-white sm:text-5xl lg:text-6xl md:mt-24">
+          아니면 이 변화를<br /><span class="text-mint">이용할 것인가.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-ink">
+      <div class="mx-auto max-w-6xl px-5 pb-24">
+        <p class="reveal cursor font-mono text-sm text-neutral-400 md:text-base">$ 그렇게 저는 AI를 독학하기 시작했습니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 03 증명 -->
+  <!-- ===================================================== -->
+  <section id="proof" class="bg-ink py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">03 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        그리고 1년 동안<br />이런 일들이 일어났습니다.
+      </h2>
+
+      <!-- 벤토 그리드. 각 .shot 영역에 실제 화면 캡처를 넣는다 -->
+      <div class="mt-14 grid gap-4 md:grid-cols-3 md:grid-rows-[auto_auto]">
+
+        <!-- 큰 카드: 유튜브 -->
+        <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-card md:col-span-2">
+          <div class="shot flex aspect-[16/7] items-center justify-center border-b border-ink-line bg-gradient-to-br from-white/[0.04] to-transparent font-mono text-xs text-neutral-600">유튜브 스튜디오 캡처</div>
+          <div class="flex items-end justify-between gap-4 p-6 md:p-8">
+            <div>
+              <p class="font-mono text-xs text-neutral-500">AI 시니어 유튜브</p>
+              <p class="mt-2 text-5xl font-black tracking-tight text-mint md:text-6xl"><span data-count="27000">0</span><span class="ml-1 text-2xl text-white md:text-3xl">명</span></p>
+            </div>
+            <p class="text-sm text-neutral-400">구독자 달성</p>
+          </div>
+        </article>
+
+        <!-- 채널 매각 -->
+        <article class="reveal flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <div class="shot flex aspect-[16/9] items-center justify-center border-b border-ink-line bg-gradient-to-br from-white/[0.04] to-transparent font-mono text-xs text-neutral-600">매각 거래 캡처</div>
+          <div class="p-6 md:p-8">
+            <p class="font-mono text-xs text-neutral-500">유튜브 채널 매각</p>
+            <p class="mt-2 text-5xl font-black tracking-tight text-mint"><span data-count="300">0</span><span class="ml-1 text-2xl text-white">만 원</span></p>
+          </div>
+        </article>
+
+        <!-- 작은 카드 3개 -->
+        <article class="reveal overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <div class="shot flex aspect-[16/9] items-center justify-center border-b border-ink-line bg-gradient-to-br from-white/[0.04] to-transparent font-mono text-xs text-neutral-600">블로그 자동화 화면</div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-neutral-500">블로그 자동화</p>
+            <p class="mt-2 text-lg font-bold">자체 솔루션 개발</p>
+          </div>
+        </article>
+
+        <article class="reveal overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <div class="shot flex aspect-[16/9] items-center justify-center border-b border-ink-line bg-gradient-to-br from-white/[0.04] to-transparent font-mono text-xs text-neutral-600">사주 사이트 화면</div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-neutral-500">사주 서비스</p>
+            <p class="mt-2 text-lg font-bold">웹사이트 직접 제작</p>
+          </div>
+        </article>
+
+        <article class="reveal overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <div class="shot flex aspect-[16/9] items-center justify-center border-b border-ink-line bg-gradient-to-br from-white/[0.04] to-transparent font-mono text-xs text-neutral-600">릴스 자동화 화면</div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-neutral-500">인스타그램</p>
+            <p class="mt-2 text-lg font-bold">릴스 제작 및 업로드 자동화</p>
+          </div>
+        </article>
+
+        <!-- 가로로 긴 카드: 자체 사업 -->
+        <article class="reveal flex flex-col items-start justify-between gap-4 rounded-2xl border border-mint/30 bg-gradient-to-r from-mint/[0.08] to-transparent p-6 sm:flex-row sm:items-center md:col-span-3 md:p-8">
+          <div>
+            <p class="font-mono text-xs text-neutral-500">자체 사업</p>
+            <p class="mt-1 text-lg font-bold">혼자서, AI와 함께 운영 중</p>
+          </div>
+          <p class="text-5xl font-black tracking-tight text-mint md:text-6xl"><span data-count="3">0</span><span class="ml-1 text-2xl text-white md:text-3xl">개 사업</span></p>
+        </article>
+      </div>
+
+      <!-- 솔직한 한 마디: 작고 조용하게, 여백 넓게 -->
+      <div class="reveal mx-auto mt-32 max-w-xl text-center md:mt-40">
+        <p class="text-base leading-relaxed text-neutral-500">
+          누군가에게 자랑할 만큼<br />억대 매출을 달성한 것은 아닙니다.
+        </p>
+        <p class="mt-6 text-lg leading-relaxed text-neutral-200 md:text-xl">
+          하지만 불과 1년 전까지만 해도<br />상상조차 하지 못했던 것들을<br />
+          이제는 <span class="text-mint">혼자서</span> 만들어내고 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 04 욕구 자극 -->
+  <!-- ===================================================== -->
+  <section id="desire" class="border-t border-ink-line bg-[#0E0E0F] py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">04 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        만약 당신에게도<br /><span class="text-mint">AI 직원</span>이 생긴다면?
+      </h2>
+
+      <div class="mt-14 grid items-start gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
+        <div class="reveal space-y-5 text-[15px] leading-relaxed text-neutral-400 md:text-base">
+          <p class="text-2xl font-bold leading-snug text-white sm:text-3xl">
+            제가 잠을 자는 동안에도<br />제가 만든 프로그램은 일을 합니다.
+          </p>
+          <p>아침에 일어나면 인스타그램 릴스가 만들어져 있고, 업로드까지 완료되어 있습니다.</p>
+          <p>매일 반복하던 업무를 대신 처리하고, 필요한 정보를 정리하고, 제가 원하는 결과물을 만들어냅니다.</p>
+        </div>
+
+        <!-- 밤샘 로그 -->
+        <div class="reveal log rounded-2xl border border-ink-line bg-ink p-6 font-mono text-[12px] leading-7 sm:text-[13px] md:p-8">
+          <div class="mb-4 flex items-center justify-between text-neutral-600">
+            <span>reels_auto.log</span>
+            <span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-mint"></span>running</span>
+          </div>
+          <p class="log-line" style="transition-delay:.2s"><span class="text-neutral-600">02:00</span>  <span class="text-neutral-300">오늘의 주제 수집 완료</span></p>
+          <p class="log-line" style="transition-delay:.6s"><span class="text-neutral-600">02:14</span>  <span class="text-neutral-300">대본 3편 생성 완료</span></p>
+          <p class="log-line" style="transition-delay:1s"><span class="text-neutral-600">03:40</span>  <span class="text-neutral-300">음성 합성 완료</span></p>
+          <p class="log-line" style="transition-delay:1.4s"><span class="text-neutral-600">05:30</span>  <span class="text-neutral-300">릴스 렌더링 3/3</span></p>
+          <p class="log-line" style="transition-delay:1.8s"><span class="text-neutral-600">07:00</span>  <span class="text-mint">✓ 인스타그램 업로드 완료</span></p>
+          <p class="log-line mt-4 text-neutral-500" style="transition-delay:2.3s">07:30  주인님 기상. 할 일 없음.</p>
+        </div>
+      </div>
+
+      <!-- 무엇을 만들고 싶으신가요: 탭 -->
+      <div class="mt-28">
+        <p class="reveal text-2xl font-bold sm:text-3xl">여러분이라면 <span class="text-mint">무엇을</span> 만들고 싶으신가요?</p>
+
+        <div class="reveal mt-8 flex flex-wrap gap-2" role="tablist" aria-label="활용 사례 분류">
+          <button class="tab rounded-full border border-white/15 px-4 py-2 text-sm text-neutral-300 transition" role="tab" aria-selected="true" data-tab="0">콘텐츠 제작</button>
+          <button class="tab rounded-full border border-white/15 px-4 py-2 text-sm text-neutral-300 transition" role="tab" aria-selected="false" data-tab="1">업무 자동화</button>
+          <button class="tab rounded-full border border-white/15 px-4 py-2 text-sm text-neutral-300 transition" role="tab" aria-selected="false" data-tab="2">나만의 서비스</button>
+          <button class="tab rounded-full border border-white/15 px-4 py-2 text-sm text-neutral-300 transition" role="tab" aria-selected="false" data-tab="3">개인 맞춤형 AI</button>
+        </div>
+
+        <div class="reveal mt-6">
+          <!-- 각 패널의 왼쪽 영역에 실제 작동 GIF를 넣는다 -->
+          <div class="panel grid gap-4 md:grid-cols-[1.4fr_1fr]" role="tabpanel" data-panel="0">
+            <div class="flex aspect-video items-center justify-center rounded-2xl border border-ink-line bg-ink-card font-mono text-xs text-neutral-600">릴스 자동 제작 작동 GIF</div>
+            <ul class="divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">릴스 자동 제작 프로그램</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">유튜브 대본 생성기</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">블로그 자동화 솔루션</span></li>
+            </ul>
+          </div>
+          <div class="panel hidden grid gap-4 md:grid-cols-[1.4fr_1fr]" role="tabpanel" data-panel="1">
+            <div class="flex aspect-video items-center justify-center rounded-2xl border border-ink-line bg-ink-card font-mono text-xs text-neutral-600">업무 보고서 자동 발송 GIF</div>
+            <ul class="divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">이메일 자동 분류 및 답변</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">엑셀 업무 자동화</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">매일 아침 받아보는 업무 보고서</span></li>
+            </ul>
+          </div>
+          <div class="panel hidden grid gap-4 md:grid-cols-[1.4fr_1fr]" role="tabpanel" data-panel="2">
+            <div class="flex aspect-video items-center justify-center rounded-2xl border border-ink-line bg-ink-card font-mono text-xs text-neutral-600">사주 사이트 시연 GIF</div>
+            <ul class="divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">온라인 쇼핑몰</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">사주와 심리테스트 사이트</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">예약 및 고객 관리 시스템</span></li>
+            </ul>
+          </div>
+          <div class="panel hidden grid gap-4 md:grid-cols-[1.4fr_1fr]" role="tabpanel" data-panel="3">
+            <div class="flex aspect-video items-center justify-center rounded-2xl border border-ink-line bg-ink-card font-mono text-xs text-neutral-600">AI 비서 대화 GIF</div>
+            <ul class="divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">나만의 AI 비서</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">투자 데이터 분석 도구</span></li>
+              <li class="flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">실시간 정보 수집 프로그램</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 05 시대 변화 -->
+  <!-- ===================================================== -->
+  <section id="era" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">05 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        <span class="text-mint">2027</span>년,<br />무엇을 배워야 할까요?
+      </h2>
+
+      <div class="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
+        <p class="reveal text-2xl font-bold leading-snug sm:text-3xl">
+          AI의 발전은 이제 1년 단위도,<br />한 달 단위도 아닙니다.
+        </p>
+        <div class="reveal space-y-5 text-[15px] leading-relaxed text-neutral-400 md:text-base md:pt-2">
+          <p>어제까지 불가능했던 일이 오늘은 가능해지고 있습니다.</p>
+          <p>이런 시대에 특정 프로그램의 사용법만 외우는 교육이 얼마나 오래 유효할까요?</p>
+          <p>앞으로 더욱 중요해지는 것은 스스로 문제를 발견하고, 해결 방법을 설계하고, 직접 결과를 만들어내는 능력이라고 생각합니다.</p>
+        </div>
+      </div>
+
+      <!-- 비교: 왼쪽은 취소선, 오른쪽은 민트로 켜짐 -->
+      <div class="mt-20 overflow-hidden rounded-2xl border border-ink-line">
+        <div class="grid grid-cols-2 border-b border-ink-line bg-ink-card font-mono text-[11px] tracking-widest sm:text-xs">
+          <p class="p-4 text-neutral-500 sm:p-6">기존의 학습 방식</p>
+          <p class="border-l border-ink-line p-4 text-mint sm:p-6">앞으로 필요한 능력</p>
+        </div>
+        <div class="reveal grid grid-cols-2 border-b border-ink-line text-sm sm:text-lg">
+          <p class="p-4 sm:p-6"><span class="strike text-neutral-300">정답을 외우는 능력</span></p>
+          <p class="light-up border-l border-ink-line p-4 font-bold sm:p-6">좋은 질문을 하는 능력</p>
+        </div>
+        <div class="reveal grid grid-cols-2 border-b border-ink-line text-sm sm:text-lg">
+          <p class="p-4 sm:p-6"><span class="strike text-neutral-300">사용법을 암기하는 능력</span></p>
+          <p class="light-up border-l border-ink-line p-4 font-bold sm:p-6">새로운 도구에 적응하는 능력</p>
+        </div>
+        <div class="reveal grid grid-cols-2 border-b border-ink-line text-sm sm:text-lg">
+          <p class="p-4 sm:p-6"><span class="strike text-neutral-300">주어진 업무를 수행하는 능력</span></p>
+          <p class="light-up border-l border-ink-line p-4 font-bold sm:p-6">필요한 업무를 직접 설계하는 능력</p>
+        </div>
+        <div class="reveal grid grid-cols-2 text-sm sm:text-lg">
+          <p class="p-4 sm:p-6"><span class="strike text-neutral-300">누군가의 설명을 기다리는 습관</span></p>
+          <p class="light-up border-l border-ink-line p-4 font-bold sm:p-6">스스로 해결 방법을 찾는 습관</p>
+        </div>
+      </div>
+
+      <div class="reveal mx-auto mt-24 max-w-2xl text-center">
+        <p class="text-xl font-bold leading-relaxed sm:text-2xl">
+          AI가 발전할수록 더 많은 것을<br />스스로 만들어낼 수 있는 사람이 되는 것.
+        </p>
+        <p class="mt-6 font-mono text-sm text-mint">이 강의를 만든 이유입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 06 진입장벽 해소 -->
+  <!-- ===================================================== -->
+  <section id="barrier" class="border-t border-ink-line bg-[#0E0E0F]">
+    <!-- 화면 전체 타이포 -->
+    <div class="mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-5 py-24">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">06 / 12</p>
+      <p class="reveal mt-6 text-lg text-neutral-400 sm:text-xl">그런데 저는 코딩을 전혀 모르는데요?</p>
+      <h2 class="reveal mt-10 text-[13vw] font-black leading-[1.05] tracking-tight sm:text-8xl lg:text-[128px]">
+        저도 아직 코딩의<br />
+        <span class="text-mint">‘코’</span>도 잘 모릅니다.
+      </h2>
+      <p class="reveal mt-10 max-w-lg text-[15px] leading-relaxed text-neutral-400 md:text-base">
+        복잡한 코드를 처음부터 직접 작성하라고 하면 저 역시 어렵습니다.
+      </p>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-5 pb-24 md:pb-32">
+      <p class="reveal text-2xl font-bold sm:text-3xl">하지만 저는 이런 것들을 할 수 있습니다.</p>
+      <ul class="reveal mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="flex gap-3 rounded-xl border border-ink-line bg-ink-card p-5"><span class="text-mint">✓</span><span>내가 만들고 싶은 것을 구체적으로 설명합니다.</span></li>
+        <li class="flex gap-3 rounded-xl border border-ink-line bg-ink-card p-5"><span class="text-mint">✓</span><span>필요한 기능과 작업 순서를 설계합니다.</span></li>
+        <li class="flex gap-3 rounded-xl border border-ink-line bg-ink-card p-5"><span class="text-mint">✓</span><span>디자인이 마음에 들지 않으면 수정을 요청합니다.</span></li>
+        <li class="flex gap-3 rounded-xl border border-ink-line bg-ink-card p-5"><span class="text-mint">✓</span><span>오류가 발생하면 원인을 찾아 해결합니다.</span></li>
+        <li class="flex gap-3 rounded-xl border border-ink-line bg-ink-card p-5"><span class="text-mint">✓</span><span>완성된 결과물이 제대로 작동하는지 확인합니다.</span></li>
+        <li class="flex items-center rounded-xl border border-mint/30 bg-mint/[0.06] p-5 font-semibold text-mint">이것이 제가 바이브 코딩을 활용하는 방법입니다.</li>
+      </ul>
+
+      <!-- 실제 바이브 코딩 과정: 단계 + 대화창 + 결과물 -->
+      <div class="mt-28">
+        <p class="reveal font-mono text-xs tracking-widest text-mint">HOW IT WORKS</p>
+        <p class="reveal mt-3 text-2xl font-bold sm:text-3xl">실제 바이브 코딩 과정</p>
+
+        <ol class="reveal mt-10 grid grid-cols-5 gap-2" id="steps">
+          <li><button class="step flex w-full flex-col items-center gap-3 text-center" data-step="0" aria-current="true">
+            <span class="step-dot flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-xs transition">1</span>
+            <span class="step-label text-[11px] text-neutral-500 transition sm:text-sm">아이디어 이야기</span></button></li>
+          <li><button class="step flex w-full flex-col items-center gap-3 text-center" data-step="1" aria-current="false">
+            <span class="step-dot flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-xs transition">2</span>
+            <span class="step-label text-[11px] text-neutral-500 transition sm:text-sm">기능 설계</span></button></li>
+          <li><button class="step flex w-full flex-col items-center gap-3 text-center" data-step="2" aria-current="false">
+            <span class="step-dot flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-xs transition">3</span>
+            <span class="step-label text-[11px] text-neutral-500 transition sm:text-sm">코드 실행</span></button></li>
+          <li><button class="step flex w-full flex-col items-center gap-3 text-center" data-step="3" aria-current="false">
+            <span class="step-dot flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-xs transition">4</span>
+            <span class="step-label text-[11px] text-neutral-500 transition sm:text-sm">수정과 검증</span></button></li>
+          <li><button class="step flex w-full flex-col items-center gap-3 text-center" data-step="4" aria-current="false">
+            <span class="step-dot flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-xs transition">5</span>
+            <span class="step-label text-[11px] text-neutral-500 transition sm:text-sm">세상에 공개</span></button></li>
+        </ol>
+
+        <!-- 실제 AI 대화 캡처와 결과물 캡처로 교체 가능 -->
+        <div class="reveal mt-8 grid gap-4 md:grid-cols-2">
+          <!-- 대화창 -->
+          <div class="min-h-[280px] rounded-2xl border border-ink-line bg-ink p-6 text-[14px] leading-relaxed">
+            <p class="mb-5 font-mono text-[11px] text-neutral-600">AI 대화창</p>
+            <div class="chat" data-chat="0">
+              <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-3">동네 꽃집 예약 페이지를 만들고 싶어요. 날짜 고르고 꽃다발 고르면 예약되게요.</p>
+              <p class="mt-3 w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 text-neutral-300">좋아요! 몇 가지만 여쭤볼게요. 결제도 받을까요, 예약만 받을까요?</p>
+            </div>
+            <div class="chat hidden" data-chat="1">
+              <p class="w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 text-neutral-300">필요한 기능을 정리했어요.<br />1. 날짜 선택<br />2. 꽃다발 3종 선택<br />3. 연락처 입력 후 예약 완료</p>
+              <p class="ml-auto mt-3 w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-3">좋아요, 그대로 진행해 주세요.</p>
+            </div>
+            <div class="chat hidden" data-chat="2">
+              <p class="w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 font-mono text-[12px] text-neutral-300">$ index.html 생성<br />$ booking.js 생성<br />$ 미리보기 실행 중...</p>
+              <p class="mt-3 w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 text-neutral-300">첫 버전이 완성됐어요. 오른쪽에서 확인해 보세요.</p>
+            </div>
+            <div class="chat hidden" data-chat="3">
+              <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-3">버튼이 너무 작아요. 그리고 날짜를 안 고르고 눌러도 예약이 돼요.</p>
+              <p class="mt-3 w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 text-neutral-300">버튼을 키우고, 날짜를 고르지 않으면 안내 문구가 뜨도록 고쳤어요.</p>
+            </div>
+            <div class="chat hidden" data-chat="4">
+              <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-3">이제 사람들이 쓸 수 있게 올려주세요.</p>
+              <p class="mt-3 w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-ink-line px-4 py-3 text-neutral-300">배포 완료! 이제 누구나 접속할 수 있어요.</p>
+            </div>
+          </div>
+
+          <!-- 결과물 미리보기 -->
+          <div class="min-h-[280px] overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+            <div class="flex items-center gap-2 border-b border-ink-line px-4 py-3">
+              <span class="h-2 w-2 rounded-full bg-white/15"></span><span class="h-2 w-2 rounded-full bg-white/15"></span><span class="h-2 w-2 rounded-full bg-white/15"></span>
+              <span id="preview-url" class="ml-3 truncate rounded bg-white/5 px-3 py-1 font-mono text-[11px] text-neutral-500">아직 아무것도 없음</span>
+            </div>
+            <div class="p-6">
+              <div class="preview" data-preview="0">
+                <div class="flex h-48 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/15 text-neutral-500">
+                  <span class="text-3xl">💭</span><span class="text-sm">머릿속 아이디어</span>
+                </div>
+              </div>
+              <div class="preview hidden" data-preview="1">
+                <div class="space-y-3">
+                  <div class="h-6 w-1/2 rounded border border-dashed border-white/20"></div>
+                  <div class="grid grid-cols-3 gap-2"><div class="h-16 rounded border border-dashed border-white/20"></div><div class="h-16 rounded border border-dashed border-white/20"></div><div class="h-16 rounded border border-dashed border-white/20"></div></div>
+                  <div class="h-8 rounded border border-dashed border-white/20"></div>
+                  <p class="pt-2 font-mono text-[11px] text-neutral-600">설계도</p>
+                </div>
+              </div>
+              <div class="preview hidden" data-preview="2">
+                <div class="space-y-3 rounded-xl bg-[#f6f3ee] p-4 text-[#222]">
+                  <p class="font-bold">꽃집 예약</p>
+                  <div class="grid grid-cols-3 gap-2"><div class="h-14 rounded bg-rose-200"></div><div class="h-14 rounded bg-amber-200"></div><div class="h-14 rounded bg-violet-200"></div></div>
+                  <div class="w-16 rounded bg-neutral-800 py-1 text-center text-[10px] text-white">예약</div>
+                </div>
+              </div>
+              <div class="preview hidden" data-preview="3">
+                <div class="space-y-3 rounded-xl bg-[#f6f3ee] p-4 text-[#222]">
+                  <p class="font-bold">꽃집 예약</p>
+                  <div class="grid grid-cols-3 gap-2"><div class="h-14 rounded bg-rose-200"></div><div class="h-14 rounded bg-amber-200"></div><div class="h-14 rounded bg-violet-200"></div></div>
+                  <p class="text-[11px] text-rose-600">날짜를 먼저 선택해 주세요.</p>
+                  <div class="rounded-lg bg-neutral-900 py-3 text-center text-sm font-semibold text-white">예약하기</div>
+                </div>
+              </div>
+              <div class="preview hidden" data-preview="4">
+                <div class="space-y-3 rounded-xl bg-[#f6f3ee] p-4 text-[#222]">
+                  <div class="flex items-center justify-between"><p class="font-bold">꽃집 예약</p><span class="flex items-center gap-1 text-[11px] text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>LIVE</span></div>
+                  <div class="grid grid-cols-3 gap-2"><div class="h-14 rounded bg-rose-200"></div><div class="h-14 rounded bg-amber-200"></div><div class="h-14 rounded bg-violet-200"></div></div>
+                  <div class="rounded-lg bg-neutral-900 py-3 text-center text-sm font-semibold text-white">예약하기</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 07 교육 철학 -->
+  <!-- ===================================================== -->
+  <section id="philosophy" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">07 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        강의가 끝난 <span class="text-mint">이후</span>가<br />더 중요합니다.
+      </h2>
+
+      <div class="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
+        <p class="reveal text-2xl font-bold leading-snug sm:text-3xl">
+          강의를 보고 따라 할 때는 되는데,<br />막상 혼자 하려고 하면 막히시나요?
+        </p>
+        <div class="reveal space-y-5 text-[15px] leading-relaxed text-neutral-400 md:text-base md:pt-2">
+          <p>저 역시 독학을 하면서 수없이 경험했던 문제입니다.</p>
+          <p>그래서 이번 강의에서는 결과물을 만드는 과정과 함께 <strong class="text-white">혼자서 새로운 문제를 해결하는 방법</strong>까지 알려드리려고 합니다.</p>
+        </div>
+      </div>
+
+      <!-- 에러 메시지 모양 카드 -->
+      <div class="mt-16 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-neutral-500">⚠ Error 01</p>
+          <p class="mt-3 font-sans text-base font-semibold">AI가 원하는 결과를 만들어주지 않을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-neutral-500">⚠ Error 02</p>
+          <p class="mt-3 font-sans text-base font-semibold">갑자기 프로그램이 작동하지 않을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-neutral-500">⚠ Error 03</p>
+          <p class="mt-3 font-sans text-base font-semibold">어떤 명령어를 입력해야 할지 모를 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-neutral-500">⚠ Error 04</p>
+          <p class="mt-3 font-sans text-base font-semibold">새로운 기능을 추가하고 싶을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-neutral-500">⚠ Error 05</p>
+          <p class="mt-3 font-sans text-base font-semibold">처음 보는 AI 도구가 등장했을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal flex flex-col justify-center rounded-xl border border-mint/30 bg-mint/[0.06] p-6">
+          <p class="text-lg font-bold leading-snug">강의가 끝난 후에도<br />스스로 만들 수 있도록.</p>
+          <p class="mt-3 text-sm text-neutral-400">이것이 이번 교육의 가장 큰 목표입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 08 커리큘럼 -->
+  <!-- ===================================================== -->
+  <section id="curriculum" class="border-t border-ink-line bg-[#0E0E0F] py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">08 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        4주 동안<br /><span class="text-mint">무엇을</span> 만들게 될까요?
+      </h2>
+
+      <!-- 세부 목차는 실제 강의안 확정 후 채운다 -->
+      <div class="mt-14 space-y-4">
+        <details class="reveal group overflow-hidden rounded-2xl border border-ink-line bg-ink-card" open>
+          <summary class="grid cursor-pointer grid-cols-[auto_1fr] items-center gap-5 p-6 md:grid-cols-[auto_1fr_200px_auto] md:gap-6 md:p-8">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">01</span>
+            <div>
+              <p class="font-mono text-xs tracking-widest text-mint">WEEK 01</p>
+              <p class="mt-2 text-xl font-bold sm:text-2xl">내 생애 첫 웹사이트 만들기</p>
+            </div>
+            <div class="hidden aspect-video items-center justify-center rounded-lg border border-ink-line bg-ink font-mono text-[10px] text-neutral-600 md:flex">결과물 썸네일</div>
+            <span class="acc-icon hidden text-2xl text-neutral-500 transition md:block">+</span>
+          </summary>
+          <div class="border-t border-ink-line px-6 pb-8 pt-6 md:px-8">
+            <p class="text-neutral-400">AI 개발 환경 세팅부터 명령어 작성, 첫 웹사이트 제작까지.</p>
+            <ul class="mt-5 space-y-2 text-[15px]">
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>AI 개발 환경 세팅</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>AI에게 일을 시키는 명령어 작성법</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>첫 웹사이트 제작</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="reveal group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="grid cursor-pointer grid-cols-[auto_1fr] items-center gap-5 p-6 md:grid-cols-[auto_1fr_200px_auto] md:gap-6 md:p-8">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">02</span>
+            <div>
+              <p class="font-mono text-xs tracking-widest text-mint">WEEK 02</p>
+              <p class="mt-2 text-xl font-bold sm:text-2xl">머릿속 아이디어를 실제 서비스로 만들기</p>
+            </div>
+            <div class="hidden aspect-video items-center justify-center rounded-lg border border-ink-line bg-ink font-mono text-[10px] text-neutral-600 md:flex">결과물 썸네일</div>
+            <span class="acc-icon hidden text-2xl text-neutral-500 transition md:block">+</span>
+          </summary>
+          <div class="border-t border-ink-line px-6 pb-8 pt-6 md:px-8">
+            <p class="text-neutral-400">기획, 디자인, 기능 구현, 반응형 웹사이트 제작까지.</p>
+            <ul class="mt-5 space-y-2 text-[15px]">
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>서비스 기획</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>디자인</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>기능 구현</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>반응형 웹사이트 제작</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="reveal group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="grid cursor-pointer grid-cols-[auto_1fr] items-center gap-5 p-6 md:grid-cols-[auto_1fr_200px_auto] md:gap-6 md:p-8">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">03</span>
+            <div>
+              <p class="font-mono text-xs tracking-widest text-mint">WEEK 03</p>
+              <p class="mt-2 text-xl font-bold sm:text-2xl">나를 대신해 일하는 AI 비서 만들기</p>
+            </div>
+            <div class="hidden aspect-video items-center justify-center rounded-lg border border-ink-line bg-ink font-mono text-[10px] text-neutral-600 md:flex">결과물 썸네일</div>
+            <span class="acc-icon hidden text-2xl text-neutral-500 transition md:block">+</span>
+          </summary>
+          <div class="border-t border-ink-line px-6 pb-8 pt-6 md:px-8">
+            <p class="text-neutral-400">API 연동, 데이터 활용, 반복 업무 자동화까지.</p>
+            <ul class="mt-5 space-y-2 text-[15px]">
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>API 연동</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>데이터 활용</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>반복 업무 자동화</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="reveal group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="grid cursor-pointer grid-cols-[auto_1fr] items-center gap-5 p-6 md:grid-cols-[auto_1fr_200px_auto] md:gap-6 md:p-8">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">04</span>
+            <div>
+              <p class="font-mono text-xs tracking-widest text-mint">WEEK 04</p>
+              <p class="mt-2 text-xl font-bold sm:text-2xl">내가 만든 서비스를 세상에 공개하기</p>
+            </div>
+            <div class="hidden aspect-video items-center justify-center rounded-lg border border-ink-line bg-ink font-mono text-[10px] text-neutral-600 md:flex">결과물 썸네일</div>
+            <span class="acc-icon hidden text-2xl text-neutral-500 transition md:block">+</span>
+          </summary>
+          <div class="border-t border-ink-line px-6 pb-8 pt-6 md:px-8">
+            <p class="text-neutral-400">배포, 도메인 연결, 오류 해결, 수익화 구조 설계까지.</p>
+            <ul class="mt-5 space-y-2 text-[15px]">
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>배포</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>도메인 연결</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>오류 해결</li>
+              <li class="flex gap-3"><span class="font-mono text-mint">-</span>수익화 구조 설계</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 09 수강 혜택 -->
+  <!-- ===================================================== -->
+  <section id="benefits" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[1fr_1.3fr] md:items-center">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-neutral-500">09 / 12</p>
+        <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+          제가 독학하며<br />쌓아온 것들을<br /><span class="text-mint">공유합니다.</span>
+        </h2>
+        <p class="reveal mt-6 text-neutral-400">수강생 전원에게 아래 자료를 드립니다.</p>
+      </div>
+
+      <!-- 실제 제공 가능한 자료로 확정 후 수정 -->
+      <div class="reveal rounded-2xl border border-ink-line bg-ink-card p-6 font-mono text-[12px] leading-8 sm:p-8 sm:text-[14px]">
+        <p class="mb-3 text-neutral-500">📁 vibe-coding-kit/</p>
+        <p><span class="text-neutral-600">├──</span> <span class="text-mint">prompts/</span>           <span class="font-sans text-neutral-300">실전 바이브 코딩 프롬프트 모음</span></p>
+        <p><span class="text-neutral-600">├──</span> <span class="text-mint">templates/</span>         <span class="font-sans text-neutral-300">프로젝트 기획 및 설계 템플릿</span></p>
+        <p><span class="text-neutral-600">├──</span> <span class="text-mint">debug/</span>             <span class="font-sans text-neutral-300">오류 해결을 위한 명령어 모음</span></p>
+        <p><span class="text-neutral-600">├──</span> <span class="text-mint">cost-saving.md</span>     <span class="font-sans text-neutral-300">AI 사용 비용 절약 가이드</span></p>
+        <p><span class="text-neutral-600">├──</span> <span class="text-mint">examples/</span>          <span class="font-sans text-neutral-300">실제 프로젝트 예제 파일</span></p>
+        <p><span class="text-neutral-600">└──</span> <span class="text-mint">ideas_30.md</span>        <span class="font-sans text-neutral-300">1인 사업자를 위한 서비스 아이디어 30선</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 10 추천 대상 -->
+  <!-- ===================================================== -->
+  <section id="audience" class="border-t border-ink-line bg-[#0E0E0F] py-24 md:py-32">
+    <div class="mx-auto max-w-3xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">10 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        이런 분들을 위해<br />준비했습니다.
+      </h2>
+      <p class="reveal mt-4 text-neutral-400">해당되는 항목을 눌러 체크해 보세요.</p>
+
+      <ul class="reveal mt-10 space-y-2" id="checklist">
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">AI를 검색과 질문 용도로만 사용하고 계신 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">개발 지식이 없어 아이디어를 포기했던 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">반복적인 업무에 너무 많은 시간을 소비하는 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">외주 개발 비용이 부담스러운 자영업자</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">혼자서 새로운 사업을 시작하고 싶은 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">AI의 발전 속도에 막연한 불안감을 느끼는 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-white/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/25 transition"><svg class="h-4 w-4 opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-neutral-300 transition">나만의 프로그램을 직접 만들어보고 싶은 분</span></label></li>
+      </ul>
+
+      <div class="mt-6 flex items-center justify-between rounded-xl border border-ink-line px-5 py-4 font-mono text-sm" aria-live="polite">
+        <span class="text-neutral-500"><span id="check-count" class="text-white">0</span> / 7</span>
+        <span id="check-msg" class="text-neutral-600">3개 이상이면 이 강의가 맞습니다</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 11 FAQ -->
+  <!-- ===================================================== -->
+  <section id="faq" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto max-w-3xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">11 / 12</p>
+      <h2 class="reveal mt-6 text-3xl font-black leading-tight tracking-tight sm:text-5xl">자주 묻는 질문</h2>
+
+      <!-- 답변은 운영자 확정 문구로 교체 -->
+      <div class="reveal mt-12 divide-y divide-ink-line border-y border-ink-line">
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">컴퓨터를 잘 다루지 못해도 가능한가요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">영어를 못해도 괜찮나요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">코딩을 한 번도 해본 적이 없는데 가능한가요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">AI 구독료는 별도로 필요한가요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">노트북 사양은 어느 정도여야 하나요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">수업 외에 얼마나 연습해야 하나요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">강의가 끝난 후 혼자서도 만들 수 있나요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold sm:text-lg">실제 사업에 활용할 수 있나요?<span class="acc-icon text-2xl font-normal text-neutral-500 transition">+</span></summary>
+          <p class="mt-4 text-neutral-500">답변 작성 예정</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 12 마지막 메시지 + 수강 신청 -->
+  <!-- ===================================================== -->
+  <section id="apply" class="relative overflow-hidden border-t border-ink-line bg-ink py-24 md:py-36">
+    <div class="pointer-events-none absolute left-1/2 top-2/3 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-mint/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5">
+      <p class="font-mono text-xs tracking-widest text-neutral-500">12 / 12</p>
+
+      <!-- 1년 전 / 지금: 메인과 대칭 -->
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <div class="reveal rounded-2xl border border-ink-line bg-ink-card p-8 md:p-10">
+          <p class="font-mono text-xs tracking-widest text-neutral-500">1년 전의 저</p>
+          <p class="mt-5 text-2xl font-bold leading-snug text-neutral-400 sm:text-3xl">AI 때문에<br />제 일이 사라질까 봐<br />걱정했습니다.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-mint/30 bg-mint/[0.06] p-8 md:p-10">
+          <p class="font-mono text-xs tracking-widest text-mint">지금의 저</p>
+          <p class="mt-5 text-2xl font-bold leading-snug sm:text-3xl">AI로<br />어떤 일을 새롭게 만들어볼까<br />고민합니다.</p>
+        </div>
+      </div>
+
+      <div class="reveal mx-auto mt-24 max-w-2xl space-y-5 text-center text-[15px] leading-relaxed text-neutral-400 md:text-lg">
+        <p>제가 특별한 사람이어서 가능했던 것은 아닙니다.</p>
+        <p>수없이 질문하고, 실패하고, 다시 수정하는 과정을 반복했을 뿐입니다.</p>
+        <p>제가 1년 동안 독학하며 겪었던 시행착오를 여러분은 조금 더 짧은 시간 안에 경험하고 넘어갈 수 있었으면 좋겠습니다.</p>
+      </div>
+
+      <div class="reveal mt-20 text-center">
+        <p class="text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+          4주 후, 여러분의 첫 번째 아이디어가<br />
+          <span class="text-mint">실제로 작동하는 모습</span>을 만나보세요.
+        </p>
+        <!-- 신청 링크(결제 페이지 또는 신청 폼) 확정 후 href 교체 -->
+        <a href="#" class="mt-12 inline-flex items-center gap-3 rounded-full bg-mint px-10 py-5 text-lg font-bold text-ink shadow-[0_0_60px_-10px_rgba(61,245,196,0.6)] transition hover:brightness-110">
+          바이브 코딩 입문 강좌 신청하기 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-ink-line bg-black pb-28 pt-16 text-white/60 md:pb-16">
+    <div class="mx-auto max-w-6xl px-5 text-sm leading-relaxed">
+      <p class="mb-6 text-lg font-bold tracking-tight text-white">VIBE MAKER</p>
+      <p class="mb-3 font-semibold text-white/80">바이브 메이커</p>
+      <p>서울특별시 관악구 남부순환로 1921-1, 401-A4호 (봉천동, 범산빌딩)</p>
+      <p>대표자: 오준석 <span class="mx-2 text-white/20">|</span> 사업자등록번호: 850-38-01085</p>
+      <p>통신판매업 신고번호: 제 2026-서울관악-1164 호</p>
+      <p>대표번호: <a href="tel:0504-2011-0469" class="hover:text-white">0504-2011-0469</a></p>
+      <p>이메일: <a href="mailto:vibemaker001@gmail.com" class="underline hover:text-white">vibemaker001@gmail.com</a></p>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-6">
+        <a href="privacy.html" class="hover:text-white">개인정보처리방침</a>
+        <a href="terms.html" class="hover:text-white">이용약관</a>
+        <a href="refund.html" class="hover:text-white">환불정책</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 신청 바 (03 증명 이후 등장, 12 신청 섹션에서 숨김) -->
+  <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/90 p-3 backdrop-blur md:hidden">
+    <a href="#apply" class="block rounded-full bg-mint py-3.5 text-center text-[15px] font-bold text-ink">바이브 코딩 입문 강좌 신청하기</a>
+  </div>
+
+  <script>
+    // 스크롤 등장 + 사진 흑백 전환
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal, .fade-photo').forEach((el) => io.observe(el));
+
+    // 숫자 카운트업
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    const countIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = Number(el.dataset.count);
+        countIo.unobserve(el);
+        if (reduce) { el.textContent = fmt(target); return; }
+        const start = performance.now();
+        const dur = 1400;
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach((el) => countIo.observe(el));
+
+    // 04 탭
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== t.dataset.tab));
+    }));
+
+    // 06 바이브 코딩 과정: 클릭 또는 자동 진행
+    const steps = document.querySelectorAll('.step');
+    const urls = ['아직 아무것도 없음', '설계 중...', 'localhost:3000', 'localhost:3000', 'https://my-flower-shop.com'];
+    let current = 0;
+    let timer = null;
+    const showStep = (i) => {
+      current = i;
+      steps.forEach((s) => s.setAttribute('aria-current', String(Number(s.dataset.step) === i)));
+      document.querySelectorAll('.chat').forEach((c) => c.classList.toggle('hidden', Number(c.dataset.chat) !== i));
+      document.querySelectorAll('.preview').forEach((p) => p.classList.toggle('hidden', Number(p.dataset.preview) !== i));
+      const url = document.getElementById('preview-url');
+      url.textContent = urls[i];
+      url.classList.toggle('text-mint', i === 4);
+    };
+    const startAuto = () => {
+      if (reduce || timer) return;
+      timer = setInterval(() => showStep((current + 1) % steps.length), 3500);
+    };
+    const stopAuto = () => { clearInterval(timer); timer = null; };
+    steps.forEach((s) => s.addEventListener('click', () => { stopAuto(); showStep(Number(s.dataset.step)); }));
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? startAuto() : stopAuto()));
+    }, { threshold: 0.3 }).observe(document.getElementById('steps'));
+
+    // 10 체크리스트
+    const boxes = document.querySelectorAll('#checklist input');
+    const countEl = document.getElementById('check-count');
+    const msgEl = document.getElementById('check-msg');
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      const n = [...boxes].filter((x) => x.checked).length;
+      countEl.textContent = n;
+      const ok = n >= 3;
+      msgEl.textContent = ok ? '이 강의가 딱 맞습니다 →' : '3개 이상이면 이 강의가 맞습니다';
+      msgEl.classList.toggle('text-mint', ok);
+      msgEl.classList.toggle('text-neutral-600', !ok);
+    }));
+
+    // 모바일 하단 고정 신청 바: 03 증명을 지나면 등장, 12 신청 섹션이 보이면 숨김
+    const sticky = document.getElementById('sticky-cta');
+    const proof = document.getElementById('proof');
+    const apply = document.getElementById('apply');
+    const updateSticky = () => {
+      const pastProof = proof.getBoundingClientRect().bottom < 0;
+      const applyVisible = apply.getBoundingClientRect().top < window.innerHeight;
+      sticky.classList.toggle('show', pastProof && !applyVisible);
+    };
+    window.addEventListener('scroll', updateSticky, { passive: true });
+    updateSticky();
+  </script>
+</body>
+</html>

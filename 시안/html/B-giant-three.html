@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>시안 B: 거대한 3</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --ink: #0A0A0A; --mint: #3DF5C4; --fg: #EEF2EF; }
+    body { background: var(--ink); color: var(--fg); font-family: 'Pretendard Variable', sans-serif; word-break: keep-all; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    /* 거대한 3: 위쪽은 사진 질감(과거), 아래쪽은 코드 질감(지금) */
+    .three { font-weight: 900; line-height: .86; padding: 0 .04em; letter-spacing: -0.06em; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .three.past { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 58%); }
+    .three.now  { clip-path: polygon(0 58%, 100% 46%, 100% 100%, 0 100%); }
+  </style>
+</head>
+<body class="min-h-screen overflow-hidden">
+  <header class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+    <span class="text-sm font-black" translate="no">VIBE MAKER</span>
+    <a class="text-sm text-neutral-400">커리큘럼</a>
+  </header>
+
+  <section class="mx-auto -mt-4 grid max-w-7xl items-center gap-4 px-6 md:grid-cols-[auto_1fr] md:gap-14 md:pl-16">
+    <!-- 거대한 3 -->
+    <div class="relative select-none" aria-hidden="true">
+      <div id="past" class="three past text-[300px] md:text-[640px]">3</div>
+      <div id="now" class="three now absolute inset-0 text-[300px] md:text-[640px]">3</div>
+      <!-- 과거와 지금의 경계 -->
+      <div class="absolute left-0 right-0 top-[52%] h-px rotate-[-3.2deg] bg-[var(--mint)]"></div>
+      <span class="mono absolute right-0 top-[8%] text-[11px] text-neutral-400">사진작가, 1년 전</span>
+      <span class="mono absolute bottom-[4%] right-0 text-[11px] text-[var(--mint)]">빌더, 지금</span>
+    </div>
+
+    <!-- 카피 -->
+    <div class="pb-10 md:pb-0">
+      <h1 class="text-[44px] font-black leading-[1.05] tracking-tight md:text-[80px]">개의 사업을<br />AI와 함께<br />운영합니다.</h1>
+      <p class="mt-6 max-w-md text-[17px] leading-relaxed text-neutral-400">1년 전, 저는 사진작가였습니다. 코딩을 배운 적은 없습니다. AI에게 정확히 설명하는 법을 배웠습니다.</p>
+      <a class="mt-8 inline-block rounded-full bg-[var(--mint)] px-7 py-3.5 text-[15px] font-bold text-black">4주 입문 강좌 보기</a>
+
+      <dl class="mt-12 grid max-w-lg grid-cols-3 border-t border-neutral-800 pt-6">
+        <div><dt class="text-xs text-neutral-500">유튜브 구독자</dt><dd class="mt-1 text-2xl font-black tabular-nums">27,000</dd></div>
+        <div><dt class="text-xs text-neutral-500">채널 매각</dt><dd class="mt-1 text-2xl font-black tabular-nums">300만 원</dd></div>
+        <div><dt class="text-xs text-neutral-500">코딩 경력</dt><dd class="mt-1 text-2xl font-black tabular-nums">0년</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <script>
+    const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>\")";
+    // 위쪽: 흑백 사진 질감 (실제 촬영 사진으로 교체)
+    document.getElementById('past').style.backgroundImage =
+      `${grain}, radial-gradient(circle at 40% 30%, #cfcac0 0%, #77736b 30%, #2a2926 70%)`;
+    // 아래쪽: 실제 코드 줄 질감
+    const lines = ["const reels = await ai.generate(script)", "schedule('05:00', upload)", "if (error) ask('왜 안 돼?')", "deploy --prod", "await blog.publish(draft)", "saju.render(birth)", "fix: 버튼이 너무 작아요", "✓ 배포 완료"];
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='460' height='${lines.length * 22 + 10}'>` +
+      lines.map((l, i) => `<text x='4' y='${i * 22 + 20}' font-family='monospace' font-size='15' fill='#0B3B2E'>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/'/g,'&apos;')}</text>`).join('') + `</svg>`;
+    document.getElementById('now').style.backgroundImage = 'linear-gradient(#3DF5C4, #3DF5C4)';
+  </script>
+</body>
+</html>

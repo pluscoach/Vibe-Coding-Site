@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: dark">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>02 시안 A: 암실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+:root { --font-body: 'Pretendard Variable', Pretendard, system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ink: #0A0A0A; --fg: #EEF2EF; --fg-2: #CED2CF; --fg-3: #A3A7A4; --fg-4: #7D817E; --mint: #3DF5C4;
+  --paper: #EFEBE3; --paper-ink: #1A1917; --paper-ink-2: #46433E; --paper-line: #D9D3C7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { font-family: var(--font-body); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mono { font-family: var(--font-mono); }
+.wrap { width: min(92vw, 1200px); margin: 0 auto; }
+h2 { font-weight: 900; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.15; letter-spacing: -.035em; }
+.lead { font-weight: 800; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.4; letter-spacing: -.02em; }
+.body p { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.8; }
+.body p + p { margin-top: 18px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; margin-top: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; }
+@media (max-width: 767px) { .text { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+body { background: var(--ink); color: var(--fg); }
+section { padding: clamp(96px, 10vw, 160px) 0 clamp(96px, 9vw, 140px); }
+.shots { margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); gap: clamp(14px, 1.6vw, 24px); align-items: end; }
+.shot .ph { position: relative; overflow: hidden; }
+.shot img { filter: grayscale(.85) sepia(.12) contrast(1.05) brightness(.88); transition: filter .6s ease; }
+.shot:hover img { filter: grayscale(0) contrast(1.02) brightness(.95); }
+.shot .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.45), transparent 35%); pointer-events: none; }
+.s1 .ph { aspect-ratio: 3 / 2; } .s2 .ph { aspect-ratio: 2 / 3; } .s3 .ph { aspect-ratio: 3 / 4; }
+.s3 { margin-bottom: clamp(40px, 6vw, 96px); }
+.cap { color: var(--fg-4); }
+.rule { height: 1px; margin-top: clamp(56px, 6vw, 96px); background: linear-gradient(90deg, rgba(61,245,196,.5), rgba(61,245,196,0) 60%); }
+.text { margin-top: clamp(40px, 4vw, 64px); }
+.body p { color: var(--fg-3); } .body strong { color: var(--fg); }
+@media (max-width: 767px) {
+  .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .s1 { grid-column: 1 / -1; } .s3 { margin-bottom: 40px; }
+}
+</style>
+</head>
+<body>
+<section>
+  <div class="wrap">
+    <h2>저 역시 AI가<br />두려웠습니다.</h2>
+    <div class="shots">
+      <figure class="shot s1"><div class="ph"><img src="../../assets/images/story-event.jpg" alt="행사장에서 카메라를 내려다보는 모습" /></div><figcaption class="cap">α7C II  200mm  f/3.5  1/200s  ISO 1250</figcaption></figure>
+      <figure class="shot s2"><div class="ph"><img src="../../assets/images/story-back.jpg" alt="카메라를 들고 서 있는 뒷모습" style="object-position: 50% 40%" /></div><figcaption class="cap">α7C II  101mm  f/2.8  1/400s  ISO 1000</figcaption></figure>
+      <figure class="shot s3"><div class="ph"><img src="../../assets/images/story-studio.jpg" alt="스튜디오에서 사다리에 앉아 촬영하는 모습" /></div><figcaption class="cap">스튜디오 촬영 현장</figcaption></figure>
+    </div>
+    <div class="rule"></div>
+    <div class="text">
+      <p class="lead">열심히 쌓아온 기술이<br />한순간에 가치가 없어질 수도<br />있겠다는 생각이 들었습니다.</p>
+      <div class="body">
+        <p>사진 한 장을 완성하기 위해 촬영하고, 보정하고, 수많은 시간을 투자했던 저에게 AI의 발전 속도는 굉장한 위협이었습니다.</p>
+        <p>어제까지 제가 몇 시간씩 걸려 하던 일을 AI는 <strong>단 몇 초 만에</strong> 만들어내고 있었습니다.</p>
+        <p>그래서 고민했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

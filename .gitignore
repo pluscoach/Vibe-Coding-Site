@@ -146,3 +146,11 @@ captures/
 # 운영자 수동 백업 HTML ("index XX.html" 형식 임시 보존본은 git 외부에서 관리)
 index *.html
 
+
+# Hallmark 디자인 린트 산출물
+.hallmark/
+
+# 시안: 원본 사진(대용량, 웹용은 assets/images 에 있음)과 디자인 캡처 PNG
+시안/새 폴더/
+시안/**/*.png
+시안/**/*.gif
