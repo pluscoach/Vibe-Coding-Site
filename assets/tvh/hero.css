@@ -1,0 +1,27 @@
+.tvh{position:relative;isolation:isolate;background:#07080b;color:#f6f7fb;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;place-items:center;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;box-sizing:border-box;padding:105px 22px;line-height:1.4}
+.tvh *{box-sizing:border-box}
+.tvh .tvh-art,.tvh .tvh-art canvas,.tvh .tvh-art img,.tvh .tvh-art picture{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.tvh .tvh-art{z-index:-1}
+.tvh .tvh-art[data-ready] picture{display:none}
+.tvh a{color:inherit;text-decoration:none}
+.tvh .tvh-head{position:absolute;top:0;left:0;right:0;padding:clamp(22px,3.2vh,38px) 3.1%;display:flex;align-items:center;justify-content:space-between}
+.tvh .tvh-logo,.tvh .tvh-menu,.tvh .tvh-link{display:inline-flex;align-items:center}
+.tvh .tvh-logo{gap:17px;font:500 clamp(14px,1vw,18px) Arial,sans-serif;letter-spacing:.34em}
+.tvh .tvh-logo img{width:clamp(27px,1.85vw,36px)}
+.tvh .tvh-menu{gap:25px;font-size:clamp(14px,1vw,18px);letter-spacing:-.04em}
+.tvh .tvh-menu:after{content:"";width:26px;height:9px;border-block:1px solid currentColor}
+.tvh .tvh-copy{text-align:center;max-width:100%}
+.tvh h1{font-size:clamp(40px,3.25vw,70px);font-weight:600;letter-spacing:-.052em;margin:0;line-height:1.29;word-break:keep-all}
+.tvh .tvh-copy p{font-weight:400;margin:clamp(22px,3.6vh,36px) 0 clamp(30px,4.7vh,50px);color:#b9bdc6;font-size:clamp(16px,1.22vw,24px);letter-spacing:-.038em;line-height:1.65;word-break:keep-all}
+.tvh .tvh-link{padding:.77em 1.8em;gap:.8em;font-size:clamp(16px,1.18vw,22px);letter-spacing:-.04em;font-weight:500;border:1px solid #ffffffad;border-radius:50px;transition:background .3s,color .3s}
+.tvh .tvh-link svg{width:1em;height:1em;transition:transform .3s}
+.tvh .tvh-link:hover{color:#090b10;background:#f3f6ff}
+.tvh .tvh-link:hover svg{transform:translate(2px,-2px)}
+.tvh a:focus-visible{outline:2px solid #adcaff;outline-offset:6px}
+.tvh .tvh-down{position:absolute;bottom:3%;left:calc(50% - 24px);width:48px;height:48px;display:grid;place-items:center}
+.tvh .tvh-down:after{content:"";width:15px;height:15px;border:solid white;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+@media(max-width:700px){
+.tvh .tvh-head{padding:24px 6%}.tvh .tvh-logo{gap:10px;font-size:12px}.tvh .tvh-logo img{width:24px}.tvh .tvh-menu{font-size:13px;gap:13px}.tvh .tvh-menu:after{width:20px;height:7px}
+.tvh h1{font-size:clamp(27px,8.6vw,43px)}.tvh .tvh-copy p{font-size:15px;max-width:265px;margin:21px auto 29px;text-wrap:balance}.tvh .tvh-link{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.tvh .tvh-link,.tvh .tvh-link svg{transition:none}}
