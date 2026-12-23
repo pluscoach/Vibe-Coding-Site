@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: dark">
+<head>
+  <base href="../../" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="noindex" />
+  <title>바이브 코딩 입문 강좌 (시안 v2, 메인 1번 적용)</title>
+  <meta name="description" content="사진작가에서 AI로 3개의 사업을 운영하게 된 이야기와 함께 배우는 4주 바이브 코딩 입문 강좌입니다." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Pretendard (CDN) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <!-- 글자에 쓰인 부분만 나눠 받는 판 (통째로 받는 판보다 첫 로딩이 훨씬 가벼움) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- JetBrains Mono (CDN): 섹션 번호, 촬영 정보, 로그 문구 전용 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
+
+  <!-- Tailwind CSS (CDN, 빌드 없음) -->
+  <!-- Tailwind: 실행 중 변환 대신 미리 만든 파일 사용 (설정과 재생성 명령은 assets/lecture-v2/tailwind.config.js) -->
+  <link rel="stylesheet" href="assets/lecture-v2/tw.css" />
+
+  <style>
+    /* Hallmark | check | built: the project | redesign: polish | genre: editorial */
+    /* Hallmark | note 38iii | the 3 in the hero head is kept as the one mint word inside any heading, because the count of businesses is the page's one real boast */
+    :root {
+      --font-body: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --c-ink: 10 10 10; --c-ink-2: 14 14 15; --c-card: 20 20 20; --c-line: 38 38 38; --c-deep: 4 4 4;
+      --c-fg: 238 242 239; --c-fg-2: 206 210 207; --c-fg-3: 163 167 164; --c-fg-4: 125 129 126; --c-fg-5: 88 92 89;
+      --c-mint: 61 245 196;
+      --c-paper: 239 235 227; --c-paper-line: 217 211 199; --c-paper-ink: 26 25 23; --c-paper-ink-2: 70 67 62;
+      --c-film: 26 25 23; --c-dusk: 58 56 51;
+      --c-stand-1: 120 114 104; --c-stand-2: 96 92 85; --c-stand-3: 140 133 121;
+      --c-mock-paper: 246 243 238; --c-mock-ink: 34 34 34; --c-mock-a: 254 205 211; --c-mock-b: 253 230 138; --c-mock-c: 221 214 254;
+      --c-ok: 16 185 129; --c-warn: 225 29 72;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
+    body { -webkit-font-smoothing: antialiased; overflow-x: clip; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    [data-count] { font-variant-numeric: tabular-nums; }
+    h1, h2 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid rgb(var(--c-mint)); outline-offset: 3px; }
+
+    /* 스크롤 등장 */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    /* 02 스토리: 사진이 컬러에서 흑백으로 바래는 연출 */
+    .fade-photo { filter: saturate(1) contrast(1); transition: filter 1.4s ease; }
+    .fade-photo.is-in { filter: saturate(0) contrast(1.1) brightness(.92); }
+
+    /* 필름 스트립 구멍 */
+    .sprockets {
+      background-image: radial-gradient(circle, rgb(var(--c-paper)) 38%, transparent 40%);
+      background-size: 22px 14px;
+      background-repeat: repeat-x;
+      background-position: 6px center;
+    }
+
+    /* 01 메인: 3D 코드 패널 (실제 3D 이미지로 교체 예정) */
+    .panel-3d { transform: perspective(1400px) rotateY(-18deg) rotateX(8deg); transform-style: preserve-3d; }
+    .panel-glow { box-shadow: 0 0 0 1px rgb(var(--c-mint) / .25), 0 40px 120px -20px rgb(var(--c-mint) / .2); }
+
+    /* 터미널 커서 */
+    .cursor::after { content: '_'; margin-left: 2px; color: rgb(var(--c-mint)); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* 04 밤샘 로그: 한 줄씩 찍힘 */
+    .js .log .log-line { opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s ease; }
+    .js .log.is-in .log-line { opacity: 1; transform: none; }
+
+    /* 05 취소선이 그어지는 연출 */
+    .strike {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat; background-position: 0 55%; background-size: 0% 2px;
+      transition: background-size .8s ease .2s, color .8s ease .2s;
+    }
+    .is-in .strike { background-size: 100% 2px; color: rgb(var(--c-fg-5)); }
+    .light-up { color: rgb(var(--c-fg-5)); transition: color .8s ease .9s; }
+    .is-in .light-up { color: rgb(var(--c-mint)); }
+
+    /* 08 주차 숫자 외곽선 */
+    .outline-num { -webkit-text-stroke: 1.5px rgb(var(--c-fg) / .35); color: transparent; }
+    details[open] .outline-num { -webkit-text-stroke-color: rgb(var(--c-mint)); }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .acc-icon { transform: rotate(45deg); }
+
+    /* 04 AI 직원: 왼쪽 44%, 여백 5%, 오른쪽 51% */
+    .aw { max-width: 1240px; display: flex; flex-direction: column; --vibe-accent: rgb(var(--c-mint)); }
+    .aw-top { display: flex; align-items: center; justify-content: space-between; gap: 5%; }
+    .aw-copy { width: 44%; min-width: 0; }
+    .aw-panel { width: 51%; min-width: 0; }
+    .aw-title { margin: 0 0 42px; font-size: clamp(32px, 3.55vw, 54px); font-weight: 900; line-height: 1.23; letter-spacing: -.045em; }
+    .aw-stack { display: grid; }
+    .aw-c { grid-area: 1 / 1; visibility: hidden; }
+    .aw-c.on { visibility: visible; }
+    .aw-sub { margin: 0 0 22px; font-size: clamp(22px, 2.1vw, 31px); font-weight: 700; line-height: 1.4; letter-spacing: -.035em; color: rgb(var(--c-fg)); word-break: keep-all; }
+    .aw-desc { margin: 0; font-size: clamp(15px, 1.28vw, 18px); line-height: 1.8; color: rgb(var(--c-fg-3)); word-break: keep-all; }
+    .aw-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgb(var(--c-fg) / .1); }
+    .aw-ask { margin: 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -.035em; }
+    .aw-nav { display: flex; flex-wrap: wrap; gap: 9px; }
+    .aw-btn { font-size: 15px; padding: 11px 18px; border-radius: 999px; border: 1px solid rgb(var(--c-fg) / .18); color: rgb(var(--c-fg-2)); transition: border-color .2s, color .2s, background-color .2s; }
+    .aw-btn:hover { border-color: rgb(var(--c-fg) / .4); color: rgb(var(--c-fg)); }
+    .aw-btn[aria-pressed="true"] { background: rgb(var(--c-mint)); border-color: transparent; color: rgb(var(--c-ink)); font-weight: 700; }
+    .aw-btn:focus-visible { outline: 2px solid rgb(var(--c-fg)); outline-offset: 4px; }
+    .aw-panels { display: grid; margin-top: 28px; }
+    /* 콘텐츠 제작 01: 릴스 자동 편집 시연 영상 (16:9, 잘림 없이) */
+    .rs-demo { margin: 0; min-width: 0; }
+    .rs-frame { position: relative; overflow: hidden; }
+    .rs-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+    .rs-toggle { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; background: rgb(var(--c-ink) / .72); color: rgb(var(--c-fg)); transition: background-color .2s; }
+    .rs-toggle:hover { background: rgb(var(--c-ink) / .9); }
+    .rs-toggle:focus-visible { outline: 2px solid rgb(var(--c-mint)); outline-offset: 3px; }
+    .rs-toggle svg { width: 14px; height: 14px; grid-area: 1 / 1; }
+    .rs-toggle[data-state="playing"] .i-play, .rs-toggle[data-state="paused"] .i-pause { display: none; }
+    .rs-cap { margin-top: 10px; font-size: 13px; color: rgb(var(--c-fg-4)); }
+    /* 업무 자동화 목록: 고른 항목만 왼쪽에 표시 */
+    /* 대화 영상: 버튼을 아래 입력창이 아닌 오른쪽 위 빈 대화 배경에 둠 */
+    .rs-ctrls { position: absolute; right: 12px; top: calc(12% + 8px); display: flex; gap: 8px; }
+    .rs-ctrls .rs-toggle { position: static; }
+    .rs-zoom { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; background: rgb(var(--c-ink) / .72); color: rgb(var(--c-fg)); transition: background-color .2s; }
+    .rs-zoom:hover { background: rgb(var(--c-ink) / .9); }
+    .rs-zoom:focus-visible { outline: 2px solid rgb(var(--c-mint)); outline-offset: 3px; }
+    .rs-zoom svg { width: 14px; height: 14px; }
+    .rs-frame:fullscreen { display: grid; place-items: center; background: #000; border: 0; border-radius: 0; }
+    .rs-frame:fullscreen .rs-video { width: 100%; height: 100%; aspect-ratio: auto; }
+    @media (min-width: 768px) { .rs-zoom { display: none; } }
+    /* 06 차별화: 가운데 정렬, 50명 20명 대비 1명 */
+    .dz { text-align: center; }
+    .dz-turn { margin-inline: calc(50% - 50vw); }
+    .dz-p1 { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .dz-p1-in { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; transform-origin: 50% 40%; will-change: transform; }
+    .dz-dim { position: absolute; inset: 0; background: rgb(0 0 0); opacity: 0; pointer-events: none; }
+    .dz-lead { font-size: clamp(28px, 3.4vw, 52px); font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: rgb(var(--c-fg-3)); word-break: keep-all; }
+    .dz-lead b { color: rgb(var(--c-fg)); font-weight: 800; }
+    .dz-lead em { font-style: normal; color: rgb(var(--c-mint)); }
+    .dz-lead-2 { margin-top: .9em; }
+    .dz-p2 { position: relative; z-index: 1; display: flex; min-height: 100vh; min-height: 100svh; flex-direction: column; align-items: center; justify-content: center; border-radius: 32px 32px 0 0; background: rgb(var(--c-ink-2)); box-shadow: 0 -40px 80px rgb(0 0 0 / .9); padding: 72px 24px; word-break: keep-all; }
+    .dz-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+    .dz-bg canvas { display: block; width: 100%; height: 100%; }
+    .dz-p2 > :not(.dz-bg) { position: relative; z-index: 1; }
+    /* 1명 페이지가 위로 걷히며 아래 깔린 4주 섹션이 드러남 */
+    #barrier { position: relative; z-index: 2; }
+    .dz-p2 { border-radius: 32px; box-shadow: 0 -40px 80px rgb(0 0 0 / .9); }
+    .cur-under { position: relative; z-index: 1; overflow: hidden; }
+    /* 교육 철학 문장이 고정되고 커리큘럼이 덮으며 올라옴 (1명 페이지가 하던 역할) */
+    .dz-turn-cur { margin-inline: 0; }
+    .dz-p1-in { text-align: center; }
+    .dz-cover { border-radius: 32px 32px 0 0; box-shadow: 0 -40px 80px rgb(0 0 0 / .9); }
+    /* 1명 페이지: 커리큘럼 뒤 독립 섹션 (덮는 페이지용 그림자는 뺌) */
+    .dz-one-sec .dz-p2 { box-shadow: none; }
+    .dz-nums { position: relative; display: flex; width: 100%; max-width: 1040px; height: min(52vh, 480px); align-items: center; justify-content: center; }
+    .dz-one { font-size: min(40vh, 24vw, 340px); font-weight: 900; line-height: .8; letter-spacing: -.06em; color: rgb(var(--c-mint)); text-shadow: 0 0 56px rgb(var(--c-mint) / .28); }
+    .dz-one small { margin-left: .06em; font-size: .22em; letter-spacing: 0; }
+    .dz-side { position: absolute; bottom: 4vh; display: flex; flex-direction: column; align-items: center; }
+    .dz-side .v { font-size: clamp(56px, 6vw, 104px); font-weight: 900; line-height: .9; letter-spacing: -.04em; color: rgb(var(--c-fg-5)); white-space: nowrap; }
+    .dz-side .v small { margin-left: 3px; font-size: .32em; }
+    .dz-side .l { margin-top: 10px; font-size: 15px; color: rgb(var(--c-fg-5)); }
+    .dz-l { left: 0; }
+    .dz-r { right: 0; }
+    .dz-tag { margin-top: 6px; font-size: 16px; font-weight: 700; color: rgb(var(--c-fg)); }
+    .dz-t { margin-top: 4vh; font-size: clamp(28px, 3.4vw, 48px); font-weight: 800; line-height: 1.3; }
+    .dz-s { margin-top: 14px; font-size: 17px; line-height: 1.75; color: rgb(var(--c-fg-3)); }
+    @media (max-width: 767px) {
+      .dz-lead { font-size: 30px; line-height: 1.45; }
+      .dz-lead-2 { margin-top: 1.1em; }
+      .dz-nums { height: 56vh; }
+      .dz-one { font-size: 68vw; }
+      .dz-side { bottom: 0; }
+      .dz-side .v { font-size: 15vw; }
+      .dz-side .l { font-size: 11px; }
+      .dz-l { transform: translateX(-18%); }
+      .dz-r { transform: translateX(18%); }
+      .dz-t { font-size: 26px; }
+      .dz-s { font-size: 15px; }
+          }
+    /* 06 관리자의 다섯 마디: 왼쪽 고정, 오른쪽 카드 */
+    .mg { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+    .mg-side { position: sticky; top: 120px; align-self: start; }
+    .mg-big { margin-top: 28px; font-size: clamp(120px, 13vw, 200px); font-weight: 900; line-height: .85; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px rgb(var(--c-mint) / .6); }
+    .mg-desc { margin-top: 20px; font-size: 17px; line-height: 1.7; color: rgb(var(--c-fg-3)); }
+    .mg-list { display: flex; flex-direction: column; gap: 28px; }
+    .mg-card { position: relative; overflow: hidden; border-radius: 24px; background: rgb(var(--c-fg) / .03); box-shadow: inset 0 0 0 1px rgb(var(--c-fg) / .08), 0 30px 60px -30px rgb(0 0 0 / .9); padding: 32px; }
+    .mg-n { position: absolute; right: 20px; top: 4px; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -.05em; color: rgb(var(--c-fg) / .04); }
+    .mg-k { position: relative; display: inline-block; border-radius: 999px; background: rgb(var(--c-mint) / .12); padding: 6px 14px; font-size: 14px; font-weight: 700; color: rgb(var(--c-mint)); }
+    .mg-me { position: relative; margin-top: 18px; font-size: 19px; font-weight: 600; line-height: 1.75; color: rgb(var(--c-fg)); }
+    .mg-me em { font-style: normal; color: rgb(var(--c-mint)); }
+    @media (max-width: 900px) {
+      .mg { grid-template-columns: 1fr; gap: 32px; }
+      .mg-side { position: static; }
+      .mg-big { font-size: 96px; }
+      .mg-card { padding: 22px; }
+      .mg-n { font-size: 88px; }
+      .mg-me { font-size: 16px; }
+    }
+    /* 06 AI 직원 별자리 */
+    .g-lead{text-align:center;font-size:clamp(17px,1.6vw,22px);color:rgb(var(--c-fg-3))}
+    .g-h{margin-top:14px;text-align:center;font-size:clamp(28px,3.6vw,52px);font-weight:900;line-height:1.25;letter-spacing:-.02em}
+    .g-art{margin-top:56px}.g-art svg{display:block;width:100%;height:auto}
+    .g-end{margin-top:40px;text-align:center;font-size:clamp(22px,2.4vw,34px);font-weight:800}
+    .g-pc{display:block}.g-mo{display:none}
+    @media(max-width:767px){.g-pc{display:none}.g-mo{display:block}.g-art{margin-top:36px}}
+    /* 06 커리큘럼 */
+    .cw-lead { margin-top: 24px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; line-height: 1.6; color: rgb(var(--c-fg-2)); }
+    .cw-note { margin-top: 12px; font-size: 15px; line-height: 1.7; color: rgb(var(--c-fg-3)); }
+    .cw-note b { color: rgb(var(--c-mint)); font-weight: 700; }
+    .cw-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 24px; cursor: pointer; list-style: none; }
+    .cw-sum::-webkit-details-marker { display: none; }
+    .cw-week { font-size: 13px; font-weight: 600; color: rgb(var(--c-fg-4)); }
+    details[open] .cw-week { color: rgb(var(--c-mint)); }
+    .cw-title { margin-top: 4px; font-size: clamp(19px, 2vw, 24px); font-weight: 700; line-height: 1.35; word-break: keep-all; }
+    .cw-body { border-top: 1px solid rgb(var(--c-line)); padding: 28px 24px 32px; }
+    .cw-tag { font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; color: rgb(var(--c-fg)); word-break: keep-all; }
+    .cw-desc { margin-top: 10px; max-width: 46rem; font-size: 15px; line-height: 1.75; color: rgb(var(--c-fg-3)); word-break: keep-all; }
+    .cw-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin-top: 24px; font-size: 15px; line-height: 1.6; color: rgb(var(--c-fg-2)); }
+    .cw-list li { position: relative; padding-left: 18px; word-break: keep-all; }
+    .cw-list li::before { content: '-'; position: absolute; left: 0; color: rgb(var(--c-mint)); font-family: var(--font-mono); }
+    .cw-res { margin-top: 28px; border-radius: 14px; background: rgb(var(--c-mint) / .08); box-shadow: inset 0 0 0 1px rgb(var(--c-mint) / .3); padding: 18px 20px; }
+    .cw-res-k { font-size: 13px; font-weight: 700; color: rgb(var(--c-mint)); }
+    .cw-res-v { margin-top: 6px; font-size: 17px; font-weight: 700; line-height: 1.5; color: rgb(var(--c-fg)); word-break: keep-all; }
+    @media (min-width: 768px) { .cw-sum { gap: 28px; padding: 32px; } .cw-body { padding: 32px 32px 36px; } }
+    @media (max-width: 767px) { .cw-list { grid-template-columns: 1fr; } }
+    /* 06 커리큘럼 시연 영상 주차(1, 2주차): 왼쪽 시연 영상, 오른쪽 설명과 목차 (검정 배경 유지) */
+    .cw-media { background: transparent; border-top: 1px solid rgb(var(--c-line)); color: rgb(var(--c-fg)); }
+    .cw-media .cw-tag { color: rgb(var(--c-fg)); }
+    .cw-media .cw-desc { color: rgb(var(--c-fg-3)); }
+    .cw-media .cw-list { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; color: rgb(var(--c-fg-2)); }
+    .cw-media .cw-list li::before { color: rgb(var(--c-mint)); }
+    .cw-media .cw-res { background: rgb(var(--c-mint) / .08); box-shadow: inset 0 0 0 1px rgb(var(--c-mint) / .3); }
+    .cw-grid { display: grid; grid-template-columns: 48% minmax(0, 1fr); gap: 40px; align-items: start; }
+    .cw-demo { margin: 0; min-width: 0; }
+    .cw-video { display: block; width: 100%; height: auto; aspect-ratio: 828 / 524; object-fit: contain; }
+    .cw-video-w2 { aspect-ratio: 818 / 556; }
+    .cw-video-w3 { aspect-ratio: 876 / 610; }
+    .cw-video-w4 { aspect-ratio: 948 / 606; }
+    .cw-keep { white-space: nowrap; }
+    @media (max-width: 900px) { .cw-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* 강의 이력: 사진 타일 (삼성 큰 칸, 1:1 가로 칸, GTQ와 심사위원 작은 칸) */
+    .tc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+    .tc-lead { max-width: 28rem; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.75; color: rgb(var(--c-fg-3)); word-break: keep-all; }
+    .tc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 300px 300px; gap: 12px; margin-top: 56px; }
+    .tc-tile { position: relative; overflow: hidden; border-radius: 8px; background: rgb(var(--c-card)); }
+    .tc-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.62); }
+    .tc-tile::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(0 0 0 / .7), transparent); }
+    .tc-txt { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; }
+    .tc-num { font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: rgb(var(--c-fg)); }
+    .tc-num small { margin-left: 4px; font-size: .42em; font-weight: 700; color: rgb(var(--c-fg-2)); }
+    .tc-num.tc-word { font-size: clamp(28px, 2.6vw, 34px); }
+    .tc-lbl { margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.5; color: rgb(var(--c-fg)); word-break: keep-all; }
+    .tc-sub { margin-top: 18px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; line-height: 1.4; color: rgb(var(--c-fg-3)); }
+    .tc-bridge { margin-top: clamp(96px, 12vw, 160px); text-align: center; font-size: clamp(26px, 3.2vw, 44px); font-weight: 800; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-big { grid-column: span 2; grid-row: span 2; }
+    .tc-big .tc-num { font-size: clamp(56px, 7vw, 104px); }
+    .tc-slides img { opacity: 0; transition: opacity 1.4s ease; }
+    .tc-slides img.is-on { opacity: 1; }
+    .tc-wide { grid-column: span 2; }
+    .tc-wide img { object-position: 30% 40%; }
+    @media (max-width: 900px) {
+      .tc-head { display: block; } .tc-lead { margin-top: 20px; }
+      .tc-tiles { grid-template-columns: 1fr 1fr; grid-template-rows: 320px; grid-auto-rows: 220px; margin-top: 40px; }
+      .tc-big { grid-row: auto; }
+      .tc-txt { left: 18px; right: 18px; bottom: 16px; }
+      .tc-lbl { font-size: 14px; }
+    }
+    .wk-view { min-width: 0; }
+    .wk-pane[hidden] { display: none !important; }
+    .wk-item { color: rgb(var(--c-fg-3)); }
+    .wk-item[data-cur] { color: rgb(var(--c-fg)); background: rgb(var(--c-mint) / .06); }
+    .wk-list li:first-child .wk-item { border-radius: 1rem 1rem 0 0; }
+    .wk-list li:last-child .wk-item { border-radius: 0 0 1rem 1rem; }
+    .aw-panels .panel { grid-area: 1 / 1; }
+    .aw-panels .panel.is-off { visibility: hidden; }
+    @media (max-width: 930px) {
+      .aw { max-width: 640px; gap: 20px; }
+      .aw-top, .aw-copy, .aw-pick { display: contents; }
+      .aw-title { order: 1; margin-bottom: 4px; }
+      .aw-stack { order: 2; }
+      .aw-sub { margin-bottom: 12px; }
+      .aw-ask { order: 3; margin-top: 12px; padding-top: 20px; border-top: 1px solid rgb(var(--c-fg) / .1); }
+      .aw-nav { order: 4; display: grid; grid-template-columns: 1fr 1fr; }
+      .aw-btn { font-size: 14px; padding: 10px 4px; }
+      .aw-panel { order: 5; width: 100%; margin-top: 8px; }
+      .aw-panels { order: 6; margin-top: 20px; }
+    }
+
+    /* 06 단계 */
+
+    /* 10 체크리스트 */
+    .check input:checked + .box { background: rgb(var(--c-mint)); border-color: rgb(var(--c-mint)); }
+    .check input:checked + .box svg { opacity: 1; }
+    .check input:checked ~ .label { color: rgb(var(--c-fg)); }
+    .check input:focus-visible + .box { outline: 2px solid rgb(var(--c-mint)); outline-offset: 2px; }
+
+    /* 눌림 상태 */
+    a:active, button:active, summary:active { transform: translateY(1px); }
+    button:disabled, [aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; }
+
+    /* 01 메인: 왼쪽 사진(과거), 오른쪽 작업 로그(지금). 시안/html/main-1.html 기준 */
+    .hx-stage { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; background: rgb(var(--c-ink)); }
+    .hx-frame { position: relative; z-index: 1; width: min(94vw, 1800px); margin: 0 auto; height: clamp(560px, 47vw, 100svh); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hx-past { position: relative; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px), linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%);
+      -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 140px), linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%); mask-composite: intersect; }
+    .hx-past img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 30%; filter: grayscale(.3) contrast(1.06) brightness(.98); }
+    .hx-past::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 45%, rgb(var(--c-ink) / .55) 100%), linear-gradient(0deg, rgb(var(--c-ink) / .6), transparent 30%); }
+    .hx-now { position: relative; }
+    .hx-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: scaleX(.6); z-index: 2; background: linear-gradient(180deg, rgb(var(--c-mint) / .45) 0%, rgb(var(--c-mint) / .25) 22%, transparent 34%, transparent 70%, rgb(var(--c-mint) / .25) 82%, rgb(var(--c-mint) / .45) 100%); }
+    .hx-brand { position: absolute; top: 0; left: clamp(20px, 2.2vw, 44px); z-index: 5; height: 68px; display: flex; align-items: center; font-weight: 900; font-size: clamp(18px, 1.35vw, 24px); letter-spacing: -.02em; }
+    .hx-nav { position: absolute; top: 0; right: clamp(20px, 2vw, 28px); z-index: 5; height: 68px; display: flex; align-items: center; font-size: 14px; color: rgb(var(--c-fg-2)); transition: color .2s; }
+    .hx-nav:hover { color: rgb(var(--c-fg)); }
+    .hx-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 1000px); text-align: center; z-index: 3; }
+    .hx-title { font-weight: 900; font-size: clamp(34px, 4.6vw, 72px); line-height: 1.2; letter-spacing: -.035em; text-shadow: 0 2px 30px rgb(0 0 0 / .55); }
+    .hx-title .line { display: block; }
+    .hx-sub { margin: 26px auto 0; max-width: 34em; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.65; color: rgb(var(--c-fg-2)); text-shadow: 0 1px 16px rgb(0 0 0 / .7); }
+    .hx-cta { display: inline-block; margin-top: 36px; padding: 15px 30px; border-radius: 999px; background: rgb(var(--c-mint)); color: rgb(var(--c-ink)); font-weight: 800; font-size: 16px; box-shadow: 0 14px 34px -14px rgb(var(--c-mint) / .6); transition: transform .2s ease, box-shadow .2s ease; }
+    .hx-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgb(var(--c-mint) / .75); }
+    .hx-tag { position: absolute; bottom: clamp(20px, 3.5vh, 36px); font-size: 14px; line-height: 1.6; z-index: 3; }
+    .hx-tag.left { left: clamp(20px, 2vw, 28px); }
+    .hx-tag.left span { display: block; color: rgb(var(--c-fg-2)); }
+    .hx-tag.right { right: clamp(20px, 2vw, 28px); text-align: right; }
+    .hx-tag.right span { display: block; color: rgb(var(--c-mint)); }
+    @media (max-width: 767px) {
+      .hx-frame { width: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: 52% 48%; height: auto; min-height: 100svh; }
+      .hx-past { -webkit-mask-image: none; mask-image: none; }
+      .hx-past img { object-position: 30% 25%; }
+      .hx-past::after { background: linear-gradient(0deg, rgb(var(--c-ink) / .95) 0%, rgb(var(--c-ink) / .25) 45%, transparent 70%); }
+      .hx-seam, .hx-tag.left { display: none; }
+      .hx-copy { top: 44%; }
+      .hx-sub { margin-top: 18px; font-size: 15px; }
+      .hx-cta { margin-top: 24px; padding: 15px 28px; }
+      .hx-tag { font-size: 13px; }
+    }
+    /* 01 메인 오른쪽: 릴스 자동 편집 미리보기 (Seoul-Reel). 카드, 테두리, 네온 없음 */
+    .hx-reel { position: absolute; z-index: 3; top: calc(50% + 34px); left: calc(83vw - (100vw - min(94vw, 1800px)) / 2); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+    .hx-reel seoul-reel { width: min(26vw, 440px, 64svh); }
+    .hx-reel-note { margin-top: 10px; font-size: 12px; color: rgb(var(--c-fg-4)); text-align: center; }
+    /* 공간이 모자라면 CTA 아래 일반 흐름으로 */
+    .hx-stage.reel-flow .hx-frame { height: auto; grid-template-rows: clamp(560px, 47vw, 100svh) auto; }
+    .hx-stage.reel-flow .hx-copy { top: calc(clamp(560px, 47vw, 100svh) / 2); }
+    .hx-stage.reel-flow .hx-reel { position: static; transform: none; grid-column: 1 / -1; grid-row: 2; justify-self: center; padding: 48px 0 64px; }
+    .hx-stage.reel-flow .hx-reel seoul-reel { width: min(82vw, 360px); }
+    .hx-stage.reel-flow .hx-seam { bottom: auto; height: clamp(560px, 47vw, 100svh); }
+    .hx-stage.reel-flow .hx-tag.left { bottom: auto; top: calc(clamp(560px, 47vw, 100svh) - 84px); }
+    @media (max-width: 767px) {
+      .hx-stage.reel-flow .hx-frame { grid-template-rows: 52svh auto auto; min-height: 0; }
+      .hx-stage.reel-flow .hx-now { display: none; }
+      .hx-stage.reel-flow .hx-copy { position: relative; grid-row: 2; left: auto; top: auto; transform: none; width: 100%; margin-top: -16svh; padding: 0 20px; }
+      .hx-stage.reel-flow .hx-reel { grid-row: 3; padding: 56px 0 72px; }
+      /* 모바일에서는 메인 릴(릴스 자동 편집 중) 숨김 */
+      .hx-reel { display: none; }
+      .hx-stage.reel-flow .hx-copy { padding-bottom: 72px; }
+    }
+
+    /* 02 스토리: 사진 한 장을 화면 끝까지, 위아래가 검정으로 녹고 제목이 사진 위에 */
+    .st-wide { position: relative; height: clamp(520px, 78vh, 860px); overflow: hidden; }
+    .st-wide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(.85) sepia(.12) contrast(1.04) brightness(.7); }
+    .st-wide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--c-ink)) 0%, rgb(var(--c-ink) / .92) 12%, rgb(var(--c-ink) / .4) 34%, rgb(var(--c-ink) / 0) 52%, rgb(var(--c-ink) / .85) 85%, rgb(var(--c-ink)) 100%), linear-gradient(90deg, rgb(var(--c-ink) / .55), transparent 45%); }
+    .st-over { position: absolute; inset: auto 0 clamp(32px, 5vw, 72px) 0; z-index: 1; }
+    .st-cap { margin-top: 14px; font-family: var(--font-mono); font-size: 11px; color: rgb(var(--c-fg-4)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .st-pair .ph { aspect-ratio: 3 / 4; overflow: hidden; }
+    .st-pair img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) sepia(.12) contrast(1.05) brightness(.88); }
+    .st-pair figure:last-child { margin-top: 64px; }
+    @media (max-width: 767px) { .st-wide { height: 70vh; } .st-wide img { object-position: 55% 30%; } .st-pair figure:last-child { margin-top: 40px; } }
+
+    /* 01 -> 02 전환: 메인은 멈추고 02가 한 장의 페이지처럼 올라와 덮음 */
+    #hero { position: sticky; top: 0; z-index: 0; }
+    .hx-dim { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
+    .hx-frame { transform-origin: 50% 30%; }
+    #story { position: relative; z-index: 1; border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px -10px rgb(0 0 0 / .8), inset 0 1px 0 rgb(var(--c-fg) / .10); }
+    #story .st-wide { border-radius: 28px 28px 0 0; }
+    @media (max-width: 767px) { #story, #story .st-wide { border-radius: 20px 20px 0 0; } }
+
+    /* 02 글자: 색보다 명도 차이로 감정 전달 */
+    .st-title { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.2; letter-spacing: -.035em; }
+    .st-title .dim { display: block; color: rgb(var(--c-fg-3)); font-weight: 600; }
+    .st-title .lit { display: block; color: #fff; font-weight: 800; }
+    .st-lead { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.4; letter-spacing: -.04em; }
+    .st-lead span { display: block; color: rgb(var(--c-fg-3)); font-weight: 500; }
+    .st-lead .lit { color: #fff; font-weight: 750; }
+    .st-body { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.8; color: rgb(var(--c-fg-3)); }
+    .st-body p + p { margin-top: 28px; }
+    .st-body .w { color: #fff; font-weight: 600; }
+    .st-body .m { color: rgb(var(--c-mint)); font-weight: 700; }
+    .st-q { font-size: clamp(30px, 4vw, 60px); line-height: 1.3; letter-spacing: -.035em; font-weight: 800; text-align: center; }
+    .js .reveal.slow { transition-duration: 1s, 1s; transform: translateY(12px); }
+    .js .reveal.slow.is-in { transform: none; }
+
+    /* 03 증명: 실제 화면 캡처 */
+    .pf-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:brightness(.82) saturate(.9);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .pf-card:hover .pf-img{filter:none;transform:scale(1.02)}
+    .pf-shot{position:relative;overflow:hidden;background:rgb(var(--c-ink-2))}
+    .pf-shot.contain .pf-img{object-fit:contain}
+    .pf-empty{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:rgb(var(--c-fg-5))}
+
+    /* 03 마무리 메시지 */
+    .pf-sum { max-width: 900px; margin: 140px auto 0; text-align: center; word-break: keep-all; }
+    .pf-sum p { margin: 0; }
+    .pf-sum .s1 { font-size: 19px; font-weight: 400; line-height: 1.6; letter-spacing: -.025em; color: #999; }
+    .pf-sum .s2 { margin-top: 20px; font-size: 26px; font-weight: 600; line-height: 1.4; letter-spacing: -.035em; color: #f0f0f0; }
+    .pf-sum .s3 { margin-top: 12px; display: flex; justify-content: center; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .pf-sum .num { display: inline-grid; font-size: clamp(80px, 6.5vw, 104px); font-weight: 800; line-height: 1.1; letter-spacing: -.055em; color: rgb(var(--c-mint)); font-variant-numeric: tabular-nums; text-align: right; }
+    .pf-sum .num > span { grid-area: 1 / 1; }
+    .pf-sum .ghost { visibility: hidden; }
+    .pf-sum .unit { font-size: 44px; font-weight: 700; letter-spacing: -.04em; color: #f5f5f5; }
+    .js .pf-sum.pf-wait .s1 { opacity: 0; transform: translateY(12px); }
+    .js .pf-sum.pf-wait .s2 { opacity: 0; transform: translateY(12px); }
+    .js .pf-sum.pf-wait .s3 { opacity: 0; transform: translateY(12px); }
+    .pf-sum.is-in .s1 { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+    .pf-sum.is-in .s2 { transition: opacity .8s cubic-bezier(.22,1,.36,1) .2s, transform .8s cubic-bezier(.22,1,.36,1) .2s; }
+    .pf-sum.is-in .s3 { transition: opacity .8s cubic-bezier(.22,1,.36,1) .4s, transform .8s cubic-bezier(.22,1,.36,1) .4s; }
+    .pf-end { max-width: 900px; margin: 72px auto 0; padding-bottom: 160px; text-align: center; word-break: keep-all; }
+    .pf-end p { margin: 0; }
+    .pf-end .l1 { font-size: 20px; font-weight: 400; line-height: 1.75; letter-spacing: -.025em; color: #999; }
+    .pf-end .l2 { margin-top: 40px; font-size: 32px; font-weight: 600; line-height: 1.55; letter-spacing: -.035em; color: #e5e5e5; }
+    .pf-end .l3 { margin-top: 12px; font-size: 38px; font-weight: 750; line-height: 1.45; letter-spacing: -.04em; color: #f5f5f5; }
+    .pf-end .mint { color: inherit; }
+    .pf-end.is-in .mint, .pf-end:not(.pf-wait) .mint { color: rgb(var(--c-mint)); }
+    .js .pf-end.pf-wait .l1, .js .pf-end.pf-wait .l2, .js .pf-end.pf-wait .l3 { opacity: 0; }
+    .js .pf-end.pf-wait .l1 { transform: translateY(14px); }
+    .js .pf-end.pf-wait .l2 { transform: translateY(18px); }
+    .js .pf-end.pf-wait .l3 { transform: translateY(16px); }
+    .pf-end.is-in .l1, .pf-end.is-in .l2, .pf-end.is-in .l3 { opacity: 1; transform: none; }
+    .pf-end.is-in .l1 { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+    .pf-end.is-in .l2 { transition: opacity .9s cubic-bezier(.22,1,.36,1) .3s, transform .9s cubic-bezier(.22,1,.36,1) .3s; }
+    .pf-end.is-in .l3 { transition: opacity .9s cubic-bezier(.22,1,.36,1) .7s, transform .9s cubic-bezier(.22,1,.36,1) .7s; }
+    .pf-end.is-in .mint { transition: color .7s cubic-bezier(.22,1,.36,1) 1.2s; }
+    @media (max-width: 767px) {
+      .pf-sum { margin-top: 96px; padding: 0 24px; }
+      .pf-sum .s1 { font-size: 15px; }
+      .pf-sum .s2 { margin-top: 16px; font-size: 21px; }
+      .pf-sum .s3 { margin-top: 10px; gap: 6px; }
+      .pf-sum .num { font-size: clamp(56px, 16vw, 72px); }
+      .pf-sum .unit { font-size: 30px; }
+      .pf-end { margin-top: 52px; padding: 0 24px 100px; }
+      .pf-end .l1 { font-size: 16px; }
+      .pf-end .l2 { margin-top: 28px; font-size: clamp(20px, 5.7vw, 23px); }
+      .pf-end .l3 { margin-top: 10px; font-size: clamp(23px, 6.6vw, 26px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .pf-end.pf-wait .l1, .js .pf-end.pf-wait .l2, .js .pf-end.pf-wait .l3, .js .pf-sum.pf-wait p { opacity: 1; transform: none; }
+      .pf-sum p { transition: none !important; }
+      .pf-end .l1, .pf-end .l2, .pf-end .l3, .pf-end .mint { transition: none !important; }
+      .pf-end .mint { color: rgb(var(--c-mint)); }
+    }
+
+    /* 상단 고정 헤더: 01 메인을 지나면 내려옴 */
+    #site-header { transform: translateY(-100%); transition: transform .35s ease; }
+    #site-header.show { transform: none; }
+
+    /* 모바일 하단 고정 신청 바 */
+    #sticky-cta { transform: translateY(110%); transition: transform .4s ease; }
+    #sticky-cta.show { transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal, .js .reveal.slow, .fade-photo, .js .log .log-line { transition: none; opacity: 1; transform: none; }
+      .strike, .light-up { transition: none; }
+      .cursor::after { animation: none; }
+      .hx-cta, #site-header { transition: none; }
+    }
+
+    /* 시안 27: 결론까지 세 박자 문구 */
+    .br-a { font-size: clamp(16px, 1.6vw, 20px); font-weight: 600; color: rgb(var(--c-fg-4)); }
+    .br-b { margin-top: 1.4em; font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; line-height: 1.45; color: rgb(var(--c-fg-3)); }
+    .br-c { margin-top: 1.2em; font-size: clamp(28px, 3.6vw, 50px); font-weight: 800; line-height: 1.35; letter-spacing: -.02em; color: rgb(var(--c-fg)); }
+    .br-a, .br-b, .br-c { text-align: center; word-break: keep-all; }
+
+    .zm { position: relative; height: 320vh; background: rgb(var(--c-ink)); }
+    .zm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+    .zm-img { position: absolute; left: 50%; top: 50%; object-fit: cover; object-position: 35% 40%; transform: translate(-50%, -50%); will-change: width, height, filter; }
+    .zm-text { position: relative; z-index: 1; padding: 0 24px; }
+    .zm-text p { transition: opacity .6s, transform .6s; }
+    .zm-text p.off { opacity: 0; transform: translateY(14px); }
+    .zm-text .br-a, .zm-text .br-b { color: rgb(var(--c-fg-2)); }
+  </style>
+</head>
+
+<body class="bg-ink text-fg font-sans break-keep">
+  <a href="#main" class="sr-only z-[60] rounded-full bg-mint px-4 py-2 text-sm font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-3">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-ink-line bg-ink">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
+      <span class="text-sm font-black" translate="no">VIBE MAKER</span>
+      <span id="folio" class="hidden font-mono text-xs text-fg-4 sm:block" aria-hidden="true">01 / 12</span>
+      <a href="#curriculum" class="rounded-full border border-fg/15 px-4 py-1.5 text-xs text-fg-2 transition hover:border-mint hover:text-mint">커리큘럼 살펴보기</a>
+    </div>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- 01 메인 -->
+  <!-- ===================================================== -->
+  <main id="main">
+  <div class="hx-pair"><!-- 01 메인은 02가 끝날 때까지만 제자리에 멈춤 -->
+  <section id="hero" class="hx-stage">
+    <div class="hx-dim" aria-hidden="true"></div>
+    <span class="hx-brand" translate="no">VIBE MAKER</span>
+    <div class="hx-frame">
+      <a class="hx-nav" href="#curriculum">커리큘럼</a>
+
+      <div class="hx-past">
+        <img src="assets/images/hero-photographer.jpg" alt="스튜디오에서 카메라를 들고 촬영하는 사진작가의 뒷모습" width="1122" height="1402" fetchpriority="high" />
+      </div>
+      <div class="hx-now" aria-hidden="true">
+      </div>
+      <div class="hx-seam" aria-hidden="true"></div>
+
+      <div class="hx-copy">
+        <h1 class="hx-title">
+          <span class="line">AI에게 대체될 사람</span>
+          <span class="line">AI를 <span class="text-mint">활용</span>하는 사람</span>
+        </h1>
+        <p class="hx-sub">1년 전 사진작가였던 제가 AI를 활용해<br />3개의 사업을 운영하기까지의 과정을 공개합니다.</p>
+        <a class="hx-cta" href="#curriculum">4주 입문 강좌 보기</a>
+      </div>
+
+      <div class="hx-reel">
+        <seoul-reel video="assets/seoul-reel/video/reel-install.mp4" poster="assets/seoul-reel/video/reel-install-poster.jpg"></seoul-reel>
+        <p class="hx-reel-note">릴스 자동 제작 결과물 예시</p>
+      </div>
+
+      <p class="hx-tag left">1년 전<span>셔터를 눌렀습니다</span></p>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 02 스토리 (사진작가 시절 사진, 메인과 같은 검정 톤) -->
+  <!-- ===================================================== -->
+  <section id="story" class="bg-ink text-fg">
+    <figure class="st-wide">
+      <img decoding="async" src="assets/images/story-event.jpg" alt="행사장에서 카메라를 내려다보는 사진작가 시절의 모습" width="1800" height="1200" loading="lazy" />
+      <div class="st-over mx-auto max-w-6xl px-5">
+        <h2 class="reveal st-title"><span class="dim">저 역시 AI가</span><span class="lit">두려웠습니다<span class="text-mint">.</span></span></h2>
+        <figcaption class="st-cap">α7C II  200mm  f/3.5  1/200s  ISO 1250</figcaption>
+      </div>
+    </figure>
+
+    <div class="mx-auto grid max-w-6xl items-start gap-12 px-5 pt-16 pb-24 md:grid-cols-[5fr_7fr] md:gap-20 md:pt-24 md:pb-32">
+      <div class="st-pair reveal">
+        <figure><div class="ph"><img decoding="async" src="assets/images/story-back.jpg" alt="카메라를 들고 서 있는 뒷모습" width="933" height="1400" loading="lazy" /></div><figcaption class="st-cap">α7C II  101mm  f/2.8  1/400s  ISO 1000</figcaption></figure>
+        <figure><div class="ph"><img decoding="async" src="assets/images/story-studio.jpg" alt="스튜디오에서 사다리에 앉아 촬영하는 모습" width="810" height="1080" loading="lazy" /></div><figcaption class="st-cap">스튜디오 촬영 현장</figcaption></figure>
+      </div>
+      <div class="md:pt-2">
+        <p class="reveal st-lead">
+          <span>수년간 쌓아온 기술이</span>
+          <span class="lit">한순간에 가치를 잃을 수도</span>
+          <span>있다는 생각이 들었습니다.</span>
+        </p>
+        <div class="reveal st-body mt-10">
+          <p>사진 한 장을 완성하기 위해 촬영하고, 보정하고,<br class="hidden md:block" /> 수많은 시간을 투자해 왔습니다.</p>
+          <p>그렇게 제가 <span class="w">몇 시간씩 걸려 하던 일</span>을<br /> AI는 <span class="m">단 몇 초 만에</span><br class="md:hidden" /> 만들어내고 있었습니다.</p>
+          <p>그래서 고민했습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 두 갈래 질문: 사진 없이 검정 위 가운데 큰 글자 -->
+    <div class="bg-ink">
+      <div class="mx-auto flex min-h-[90svh] max-w-5xl flex-col items-center justify-center gap-10 px-5 py-32 md:gap-16 md:py-48">
+        <p class="reveal st-q text-fg-5">이 변화를 두려워하며<br class="md:hidden" /> 살아갈 것인가.</p>
+        <p class="reveal st-q text-fg">아니면, 이 변화를<br class="md:hidden" /> <span class="text-mint">기회</span>로 만들 것인가.</p>
+      </div>
+      <div class="mx-auto flex min-h-[60svh] max-w-5xl items-center justify-center px-5 pb-32">
+        <p class="reveal slow text-center text-2xl font-bold leading-snug text-fg-2 md:text-4xl">그렇게 저는<br /><span class="text-fg">AI를 독학하기 시작했습니다.</span></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 03 증명 -->
+  <!-- ===================================================== -->
+  <section id="proof" class="bg-ink pt-24 md:pt-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        그리고 1년 동안<br />이런 일들이 일어났습니다.
+      </h2>
+
+      <!-- 대표 증거: 유튜브 -->
+      <div class="mt-14 grid items-center gap-10 md:grid-cols-12 md:gap-12">
+        <div class="pf-card reveal overflow-hidden rounded-2xl border border-ink-line md:col-span-7"><div class="pf-shot aspect-[933/579]"><img decoding="async" class="pf-img" src="assets/images/proof-youtube.jpg" alt="유튜브 채널 분석 화면, 구독자 2.6만 명 증가" /></div></div>
+        <div class="reveal md:col-span-5">
+          <p class="text-base text-fg-3">AI 시니어 유튜브</p>
+          <p class="mt-3 font-black leading-none tracking-tight text-mint" style="font-size:clamp(64px,8vw,132px)">2.6<span class="text-fg" style="font-size:.45em">만 명</span></p>
+          <p class="mt-5 text-lg text-fg-3">구독자 달성</p>
+        </div>
+      </div>
+
+      <!-- 직접 만든 것들 -->
+      <p class="reveal mt-24 text-sm text-fg-4 md:mt-32">직접 만든 것들</p>
+      <div class="mt-6 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+        <figure class="pf-card reveal">
+          <div class="pf-shot aspect-[16/10] overflow-hidden rounded-2xl border border-ink-line"><img decoding="async" class="pf-img" loading="lazy" src="assets/images/proof-trading.jpg" alt="자동 매매 프로그램 제작 사이트" /></div>
+          <figcaption class="mt-5"><p class="text-xl font-bold md:text-2xl">자동 매매 프로그램 제작</p><p class="mt-2 text-base text-fg-3">첫 달 매출 <span class="font-bold text-mint">520만 원</span></p></figcaption>
+        </figure>
+        <figure class="pf-card reveal">
+          <div class="pf-shot aspect-[16/10] overflow-hidden rounded-2xl border border-ink-line"><img decoding="async" class="pf-img" loading="lazy" src="assets/images/proof-blog.jpg" alt="블로그 자동화 솔루션 화면" /></div>
+          <figcaption class="mt-5"><p class="text-xl font-bold md:text-2xl">블로그 자동화 솔루션</p><p class="mt-2 text-base text-fg-3">댓글, 이웃 관리, 글 작성 자동화</p></figcaption>
+        </figure>
+        <figure class="pf-card reveal">
+          <div class="pf-shot aspect-[16/10] overflow-hidden rounded-2xl border border-ink-line"><img decoding="async" class="pf-img" loading="lazy" style="object-position:50% 18%" src="assets/images/proof-saju.jpg" alt="사주 서비스 화면" /></div>
+          <figcaption class="mt-5"><p class="text-xl font-bold md:text-2xl">사주 서비스</p><p class="mt-2 text-base text-fg-3">캐릭터 상담형 사주 서비스</p></figcaption>
+        </figure>
+        <figure class="pf-card reveal">
+          <div class="pf-shot aspect-[16/10] overflow-hidden rounded-2xl border border-ink-line"><img decoding="async" class="pf-img" loading="lazy" src="assets/images/proof-research.jpg" alt="전략 리서치 사이트 화면" /></div>
+          <figcaption class="mt-5"><p class="text-xl font-bold md:text-2xl">전략 리서치 사이트</p><p class="mt-2 text-base text-fg-3">트레이딩 지표 리서치 플랫폼</p></figcaption>
+        </figure>
+      </div>
+      <p class="reveal mt-12 text-base text-fg-3 md:text-lg">그리고 인스타그램 릴스는 <span class="text-fg">기획부터 업로드까지</span> 자동으로 돌아가고 있습니다.</p>
+
+      <!-- 누적 매출: 2.6만 명과 같은 숫자 언어 (민트 숫자, 흰 단위) -->
+      <div class="pf-sum pf-wait" data-pf-sum>
+        <p class="s1">지난 1년, AI를 활용해 만들어낸</p>
+        <p class="s2">누적 매출</p>
+        <p class="s3"><span class="num" aria-hidden="true"><span class="ghost">3,200</span><span class="val">3,200</span></span><span class="unit" aria-hidden="true">만 원</span><span class="sr-only">3,200만 원</span></p>
+      </div>
+
+      <!-- 마무리 메시지: 결과물에서 강사의 변화로 넘어가는 전환 -->
+      <div class="pf-end" data-pf-end>
+        <p class="l1">누군가에게 자랑할 만큼<br />억대 매출을 달성한 것은 아닙니다.</p>
+        <p class="l2">하지만 불과 1년 전까지만 해도<br />상상조차 하지 못했던 것들을</p>
+        <p class="l3">이제는 <span class="mint">혼자서</span><br class="md:hidden" /> 만들어내고 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 04 욕구 자극 -->
+  <!-- ===================================================== -->
+  <section id="desire" class="border-t border-ink-line bg-ink-2 py-24 md:py-32">
+    <div class="aw mx-auto px-5">
+      <div class="aw-top">
+        <div class="aw-copy">
+          <h2 class="aw-title">만약 나에게도<br /><span class="text-mint">AI 직원</span>이 생긴다면?</h2>
+          <div class="aw-stack">
+            <div class="aw-c on" data-copy="0">
+              <h3 class="aw-sub">제가 잠든 사이에도<br />릴스 제작부터 업로드까지<br />자동으로 진행됩니다.</h3>
+              <p class="aw-desc">주제 선정부터 대본 작성, 편집과 업로드까지.<br />아침에는 완성된 릴스만 확인합니다.</p>
+            </div>
+            <div class="aw-c" data-copy="1" aria-hidden="true">
+              <h3 class="aw-sub">매주 월요일 아침,<br />주문 보고서가 도착합니다.</h3>
+              <p class="aw-desc">한 주간의 주문을 요일별로 정리하고<br />지난주와 비교해 변화를 알려줍니다.</p>
+            </div>
+            <div class="aw-c" data-copy="2" aria-hidden="true">
+              <h3 class="aw-sub">촬영 예약을 받는 페이지를<br />직접 만들 수 있습니다.</h3>
+              <p class="aw-desc">고객이 원하는 날짜를 선택하면<br />예약 가능한 시간만 보여줍니다.</p>
+            </div>
+            <div class="aw-c" data-copy="3" aria-hidden="true">
+              <h3 class="aw-sub">오늘 무엇부터 할지<br />AI 비서가 정리해 줍니다.</h3>
+              <p class="aw-desc">캘린더와 메일을 함께 확인하고<br />첫 일정에 필요한 준비물을 알려줍니다.</p>
+            </div>
+          </div>
+        </div>
+        <vibe-work class="aw-panel" mode="0" still></vibe-work>
+      </div>
+
+      <!-- 무엇을 맡기고 싶은지: 버튼 4개가 오른쪽 패널, 왼쪽 문구, 아래 예시를 함께 바꿈 -->
+      <div class="aw-pick">
+        <h3 class="aw-ask">여러분은 어떤 일을 맡기고 싶으신가요?</h3>
+        <div class="aw-nav" role="group" aria-label="시연 선택">
+            <button type="button" class="aw-btn" data-mode="0" aria-controls="panel-0" aria-pressed="true">콘텐츠 제작</button>
+            <button type="button" class="aw-btn" data-mode="1" aria-controls="panel-1" aria-pressed="false">업무 자동화</button>
+            <button type="button" class="aw-btn" data-mode="2" aria-controls="panel-2" aria-pressed="false">나만의 서비스</button>
+            <button type="button" class="aw-btn" data-mode="3" aria-controls="panel-3" aria-pressed="false">개인 맞춤형 AI</button>
+        </div>
+      </div>
+
+      <div class="aw-panels">
+          <!-- 각 패널의 왼쪽 영역에 실제 작동 GIF를 넣는다 -->
+          <div class="panel grid gap-4 md:grid-cols-[1.4fr_1fr]" role="tabpanel" id="panel-0" aria-labelledby="tab-0" data-panel="0">
+            <figure class="rs-demo" data-rs-demo>
+              <div class="rs-frame rounded-2xl border border-ink-line bg-ink-card">
+                <video class="rs-video" muted playsinline loop preload="metadata" poster="assets/reels-studio/reels-poster.webp" aria-label="릴스 자동 편집 시연 영상">
+                  <source src="assets/reels-studio/reels-demo.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="rs-toggle" aria-label="시연 영상 재생" data-state="paused">
+                  <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+                  <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <figcaption class="rs-cap">AI로 구성한 릴스 자동 편집 시연 예시</figcaption>
+            </figure>
+            <ul class="wk-list divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li><div class="wk-item flex items-center gap-4 p-6" data-cur><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">릴스 자동 제작 프로그램</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">유튜브 대본 생성기</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">블로그 자동화 솔루션</span></div></li>
+            </ul>
+          </div>
+          <div class="panel is-off grid gap-4 md:grid-cols-[1.4fr_1fr]" aria-hidden="true" role="tabpanel" id="panel-1" aria-labelledby="tab-1" data-panel="1">
+            <div class="wk-view">
+              <figure class="rs-demo wk-pane" data-rs-demo data-item="1">
+                <div class="rs-frame rounded-2xl border border-ink-line bg-ink-card">
+                  <video class="rs-video" muted playsinline loop preload="metadata" poster="assets/excel-automation/excel-poster.webp" aria-label="엑셀 업무 자동화 시연 영상">
+                    <source src="assets/excel-automation/excel-demo.mp4" type="video/mp4" />
+                  </video>
+                  <button type="button" class="rs-toggle" aria-label="시연 영상 재생" data-state="paused">
+                    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+                    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                <figcaption class="rs-cap">엑셀 작업 흐름을 재현한 시연 예시</figcaption>
+              </figure>
+            </div>
+            <ul class="wk-list divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="0"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">이메일 자동 분류 및 답변</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="1" data-cur><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">엑셀 업무 자동화</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="2"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">매일 아침 받아보는 업무 보고서</span></div></li>
+            </ul>
+          </div>
+          <div class="panel is-off grid gap-4 md:grid-cols-[1.4fr_1fr]" aria-hidden="true" role="tabpanel" id="panel-2" aria-labelledby="tab-2" data-panel="2">
+            <div class="wk-view">
+              <figure class="rs-demo wk-pane" data-rs-demo data-restart data-item="1">
+                <div class="rs-frame rounded-2xl border border-ink-line bg-ink-card">
+                  <video class="rs-video" muted playsinline loop preload="metadata" poster="assets/saju-demo/saju-poster.webp" aria-label="사주 서비스 이용 흐름 시연 영상">
+                    <source src="assets/saju-demo/saju-demo.mp4" type="video/mp4" />
+                  </video>
+                  <button type="button" class="rs-toggle" aria-label="시연 영상 재생" data-state="paused">
+                    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+                    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                <figcaption class="rs-cap">사주 서비스 이용 흐름을 재현한 예시</figcaption>
+              </figure>
+            </div>
+            <ul class="wk-list divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="0"><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">온라인 쇼핑몰</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="1" data-cur><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">사주와 심리테스트 사이트</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="2"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">예약 및 고객 관리 시스템</span></div></li>
+            </ul>
+          </div>
+          <div class="panel is-off grid gap-4 md:grid-cols-[1.4fr_1fr]" aria-hidden="true" role="tabpanel" id="panel-3" aria-labelledby="tab-3" data-panel="3">
+            <div class="wk-view">
+              <figure class="rs-demo rs-chat wk-pane" data-rs-demo data-restart data-item="0">
+                <div class="rs-frame rounded-2xl border border-ink-line bg-ink-card">
+                  <video class="rs-video" muted playsinline loop preload="metadata" poster="assets/hermes-demo/hermes-poster.webp" aria-label="AI 헤르메스 비서 가상 대화 영상">
+                    <source src="assets/hermes-demo/hermes-demo.mp4" type="video/mp4" />
+                  </video>
+                  <div class="rs-ctrls">
+                    <button type="button" class="rs-zoom" aria-label="대화 영상 크게 보기">
+                      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                    <button type="button" class="rs-toggle" aria-label="시연 영상 재생" data-state="paused">
+                      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>
+                      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <figcaption class="rs-cap">여의도역 근처 카페를 찾고 콘센트와 마감 시간 조건으로 후보를 좁히는 AI 헤르메스 비서의 가상 대화</figcaption>
+              </figure>
+            </div>
+            <ul class="wk-list divide-y divide-ink-line rounded-2xl border border-ink-line bg-ink-card">
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="0" data-cur><span class="font-mono text-xs text-mint">01</span><span class="font-semibold">나만의 AI 비서</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="1"><span class="font-mono text-xs text-mint">02</span><span class="font-semibold">투자 데이터 분석 도구</span></div></li>
+              <li><div class="wk-item flex items-center gap-4 p-6" data-item="2"><span class="font-mono text-xs text-mint">03</span><span class="font-semibold">실시간 정보 수집 프로그램</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 06 진입장벽 해소 -->
+  <!-- ===================================================== -->
+  <section id="barrier" class="border-t border-ink-line bg-ink">
+    <!-- 화면 전체 타이포 -->
+    <div class="mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-5 py-24">
+      <p class="reveal text-lg text-fg-3 sm:text-xl">그런데 저는 코딩을 전혀 모르는데요?</p>
+      <h2 class="reveal mt-10 text-[13vw] font-black leading-[1.05] tracking-tight sm:text-8xl lg:text-[128px]">
+        코드는<br />AI한테 맡기세요.
+        <span class="mt-5 block text-[0.42em] font-extrabold leading-[1.3] text-fg-3 md:mt-7">여러분은 <span class="text-mint">무엇을 만들지</span>만 말하면 됩니다.</span>
+      </h2>
+      <p class="reveal mt-10 max-w-lg text-[15px] leading-relaxed text-fg-3 md:text-base">
+        일은 AI가 하고,<br />
+        여러분은 중간 관리자가 됩니다.
+      </p>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-5 pb-24 md:pb-32">
+      <div class="mg">
+        <div class="mg-side">
+          <h3 class="reveal text-2xl font-bold leading-snug sm:text-4xl">개발보다,<br />관리자의 역량을<br />배웁니다.</h3>
+          <p class="mg-big" aria-hidden="true">5</p>
+          <p class="mg-desc">코드는 AI 개발자가 씁니다.<br />여러분은 다섯 가지 말만 할 줄 알면 됩니다.</p>
+        </div>
+        <ol class="mg-list">
+          <li class="mg-card reveal"><span class="mg-n" aria-hidden="true">01</span><span class="mg-k">지시</span><p class="mg-me">“이 기능을 구현하기 위해 처음부터 모든 것을 개발할 필요가 있는지 먼저 확인해줘. 이미 만들어진 프로그램이나 오픈소스, 외부 서비스를 조사하고, 실제 작동 화면과 비용, 장단점을 비교해줘. <em>개발 지식이 없는 나도 이해할 수 있게 쉽게 말해.</em>”</p></li>
+          <li class="mg-card reveal"><span class="mg-n" aria-hidden="true">02</span><span class="mg-k">기획</span><p class="mg-me">“지금 바로 개발을 시작하지 말고, 내가 설명한 아이디어를 바탕으로 전체적인 서비스 구조부터 설계해줘. 고객이 처음 접속하는 순간부터 최종 목적을 달성하기까지의 과정을 시뮬레이션하고, <em>예상되는 문제점까지 포함해서 단계별 작업 계획을 작성해.</em> 내가 검토하고 승인하면 순서대로 진행하자.”</p></li>
+          <li class="mg-card reveal"><span class="mg-n" aria-hidden="true">03</span><span class="mg-k">피드백</span><p class="mg-me">“방금 첨부한 사진 속 왼쪽 화살표 위치 두 개 간격이 너무 좁아, 좀 더 넓게 하고, 지금 분위기 유지하면서 개선시킬 수 있는 디자인 방안 3가지를 사진으로 보여줘. 그리고 <em>PC 버전과 모바일 버전으로 했을 때 어떤 차이가 있는지 이미지로 제작하고 보여줘.</em>”</p></li>
+          <li class="mg-card reveal"><span class="mg-n" aria-hidden="true">04</span><span class="mg-k">문제 해결</span><p class="mg-me">“안된다고만 말하지 말고, 지금까지 시도했던 방법과 실패 원인을 먼저 정리해줘. 동일한 문제가 발생했던 다른 개발자들의 사례를 공식 문서와 해외 개발자 커뮤니티, GitHub에서 조사하고, 현재 우리 환경에서도 적용할 수 있는지 검토해. <em>기존 기능에 영향을 주지 않으면서, 해결할 수 있는 방법을 찾아 직접 테스트</em>하고 결과를 보고해줘.”</p></li>
+          <li class="mg-card reveal"><span class="mg-n" aria-hidden="true">05</span><span class="mg-k">검수</span><p class="mg-me">“지금까지 제작한 프로그램을 실제 고객에게 제공하기 전이라고 가정하고 전체적으로 검수해줘. 저번에 찾았던 100만 가상 페르소나를 활용하고, 인터넷 연결 끊김 등 <em>예상하지 못한 상황까지 테스트해. 불필요하게 비용이 발생하는 구조나 작업 속도를 저하시키는 부분도 찾아서 중요도별로 정리</em>하고, 수정 전후의 결과를 비교해서 보여줘.”</p></li>
+        </ol>
+      </div>
+      <p class="reveal mt-16 text-center text-xl font-bold text-mint md:mt-20 md:text-2xl">AI 시대에 맞는 문제 해결 능력을 배웁니다.</p>
+
+      <!-- 관리자와 AI 직원, 도구가 모여 큰 그림이 되는 별자리 -->
+      <div class="gx mt-28 md:mt-36">
+        <p class="g-lead reveal">관리자는 좋은 직원을 잘 교육시켜야 합니다.</p>
+<h3 class="g-h reveal">AI 직원에게<br class="md:hidden" /> <span class="text-mint">더 좋은 기술</span>을 알려주세요.</h3><div class="g-art reveal"><div class="g-pc"><svg viewBox="0 0 1200 640" font-family="Pretendard Variable, Pretendard, sans-serif" role="img" aria-label="흩어진 도구 점들이 AI 직원을 거쳐 이어지며 하나의 큰 별자리가 되는 그림"><circle cx="543" cy="358" r="1.5" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="609" cy="376" r="0.8" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="756" cy="508" r="0.7" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="109" cy="518" r="1.3" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="1179" cy="617" r="1.3" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="189" cy="10" r="1.1" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="228" cy="155" r="0.6" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="529" cy="539" r="1.1" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="600" cy="424" r="1.1" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="1197" cy="637" r="1.4" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="378" cy="147" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="920" cy="256" r="1.4" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="1150" cy="542" r="0.6" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="1092" cy="301" r="1.6" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="88" cy="403" r="1.4" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="105" cy="213" r="1.6" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="142" cy="158" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="956" cy="114" r="1.2" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="229" cy="468" r="0.7" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="140" cy="269" r="0.8" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="1165" cy="514" r="0.9" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="253" cy="252" r="1.5" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="120" cy="633" r="0.8" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="927" cy="211" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="108" cy="373" r="0.8" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="446" cy="290" r="1.6" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="689" cy="555" r="0.8" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="1090" cy="523" r="0.8" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="887" cy="602" r="0.8" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="1059" cy="386" r="1.0" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="46" cy="616" r="0.8" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="308" cy="527" r="1.2" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="211" cy="461" r="0.7" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="671" cy="546" r="1.2" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="1101" cy="131" r="0.6" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="535" cy="39" r="0.8" fill="rgb(238,242,239)" opacity="0.16"/><circle cx="687" cy="84" r="1.0" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="1177" cy="420" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="168" cy="22" r="0.6" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="841" cy="616" r="0.6" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="579" cy="468" r="0.9" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="90" cy="350" r="1.3" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="885" cy="450" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="422" cy="438" r="1.5" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="501" cy="506" r="1.5" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="750" cy="245" r="1.2" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="96" cy="409" r="1.6" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="874" cy="249" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="529" cy="537" r="0.7" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="36" cy="385" r="1.1" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="838" cy="318" r="1.2" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="307" cy="7" r="0.9" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="243" cy="109" r="1.5" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="530" cy="571" r="0.9" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="238" cy="276" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="1056" cy="246" r="1.2" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="163" cy="318" r="1.4" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="853" cy="608" r="0.9" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="541" cy="176" r="0.8" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="751" cy="316" r="0.9" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="1178" cy="290" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="1047" cy="27" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="371" cy="507" r="0.6" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="546" cy="16" r="1.4" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="169" cy="30" r="1.2" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="756" cy="419" r="1.4" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="821" cy="128" r="1.1" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="13" cy="302" r="1.3" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="327" cy="221" r="1.3" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="737" cy="484" r="1.0" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="1087" cy="56" r="1.5" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="156" cy="290" r="1.2" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="452" cy="364" r="1.5" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="1133" cy="297" r="1.3" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="866" cy="524" r="1.2" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="256" cy="576" r="1.6" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="644" cy="506" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="1027" cy="223" r="0.7" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="660" cy="492" r="1.1" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="971" cy="41" r="1.4" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="402" cy="504" r="0.7" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="620" cy="463" r="1.4" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="1135" cy="315" r="1.5" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="266" cy="337" r="0.9" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="767" cy="335" r="1.4" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="374" cy="244" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="250" cy="544" r="1.6" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="688" cy="129" r="1.1" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="726" cy="18" r="1.6" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="481" cy="513" r="1.2" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="829" cy="42" r="1.1" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="1148" cy="591" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="152" cy="278" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="572" cy="203" r="0.8" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="1110" cy="83" r="1.4" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="233" cy="145" r="1.3" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="426" cy="397" r="0.7" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="147" cy="327" r="0.9" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="636" cy="280" r="1.0" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="635" cy="102" r="0.8" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="766" cy="339" r="1.5" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="1028" cy="149" r="1.3" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="1083" cy="202" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="262" cy="639" r="1.5" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="287" cy="465" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="999" cy="270" r="1.4" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="483" cy="439" r="0.6" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="819" cy="583" r="1.6" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="607" cy="485" r="1.1" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="227" cy="45" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="662" cy="329" r="1.2" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="221" cy="131" r="1.4" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="1112" cy="61" r="0.7" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="554" cy="489" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="618" cy="275" r="1.2" fill="rgb(238,242,239)" opacity="0.08"/><circle cx="841" cy="540" r="0.8" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="887" cy="259" r="0.8" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="615" cy="10" r="1.5" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="846" cy="551" r="1.2" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="720" cy="323" r="1.6" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="310" cy="583" r="1.3" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="978" cy="260" r="1.5" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="834" cy="491" r="1.4" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="867" cy="45" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="13" cy="228" r="1.2" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="279" cy="605" r="1.3" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="792" cy="365" r="1.1" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="1200" cy="411" r="1.3" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="1176" cy="15" r="1.2" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="308" cy="257" r="0.7" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="451" cy="63" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="660" cy="325" r="1.6" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="1194" cy="408" r="1.4" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="717" cy="486" r="0.6" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="192" cy="302" r="0.8" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="733" cy="37" r="1.5" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="632" cy="383" r="1.0" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="786" cy="359" r="0.9" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="355" cy="9" r="0.8" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="188" cy="483" r="1.0" fill="rgb(238,242,239)" opacity="0.28"/><line x1="600.0" y1="229.12" x2="405.88777356769714" y2="145.28240358495222" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="405.88777356769714" cy="145.28240358495222" r="6" fill="rgb(61,245,196)"/><text x="405.88777356769714" y="124.48240358495222" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">검색</text><line x1="600.0" y1="229.12" x2="600.0" y2="74.75200000000001" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="600.0" cy="74.75200000000001" r="6" fill="rgb(61,245,196)"/><text x="600.0" y="53.95200000000001" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">문서 정리</text><line x1="600.0" y1="229.12" x2="794.1122264323028" y2="145.28240358495222" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="794.1122264323028" cy="145.28240358495222" r="6" fill="rgb(61,245,196)"/><text x="794.1122264323028" y="124.48240358495222" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">번역</text><line x1="689.7895138643706" y1="384.64" x2="932.5288663365936" y2="310.6235435347436" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="932.5288663365936" cy="310.6235435347436" r="6" fill="rgb(61,245,196)"/><text x="932.5288663365936" y="289.8235435347436" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">이미지 생성</text><line x1="689.7895138643706" y1="384.64" x2="924.0403789238619" y2="461.82399999999996" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="924.0403789238619" cy="461.82399999999996" r="6" fill="rgb(61,245,196)"/><text x="924.0403789238619" y="498.22399999999993" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">영상 편집</text><line x1="689.7895138643706" y1="384.64" x2="738.4166399042908" y2="542.4940528803043" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="738.4166399042908" cy="542.4940528803043" r="6" fill="rgb(61,245,196)"/><text x="738.4166399042908" y="578.8940528803042" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">데이터 분석</text><line x1="510.21048613562937" y1="384.64" x2="461.58336009570917" y2="542.4940528803043" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="461.58336009570917" cy="542.4940528803043" r="6" fill="rgb(61,245,196)"/><text x="461.58336009570917" y="578.8940528803042" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">코드 작성</text><line x1="510.21048613562937" y1="384.64" x2="275.9596210761381" y2="461.82399999999996" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="275.9596210761381" cy="461.82399999999996" r="6" fill="rgb(61,245,196)"/><text x="275.9596210761381" y="498.22399999999993" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">자동 업로드</text><line x1="510.21048613562937" y1="384.64" x2="267.4711336634063" y2="310.62354353474353" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="267.4711336634063" cy="310.62354353474353" r="6" fill="rgb(61,245,196)"/><text x="267.4711336634063" y="289.8235435347435" text-anchor="middle" font-size="20.28" fill="rgb(238,242,239)" font-weight="600">예약 관리</text><path d="M267,311 L406,145 L600,75 L794,145 L933,311 L924,462 L738,542 L462,542 L276,462 Z" fill="rgb(61,245,196)" fill-opacity=".06" stroke="rgb(61,245,196)" stroke-opacity=".35" stroke-dasharray="2 7" stroke-width="2"/><line x1="600.0" y1="332.8" x2="600.0" y2="229.12" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><line x1="600.0" y1="332.8" x2="689.7895138643706" y2="384.64" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><line x1="600.0" y1="332.8" x2="510.21048613562937" y2="384.64" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><circle cx="600.0" cy="332.8" r="49.4" fill="rgb(238,242,239)"/><text x="600.0" y="341.90000000000003" text-anchor="middle" font-size="24.7" font-weight="900" fill="rgb(13,13,13)">관리자</text><g><circle cx="600.0" cy="229.12" r="64.6" fill="rgb(61,245,196)" opacity=".12"/><circle cx="600.0" cy="229.12" r="54.6" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="600.0" y="235.85920000000002" text-anchor="middle" font-size="18.72" font-weight="800" fill="rgb(238,242,239)">ChatGPT</text></g><g><circle cx="689.7895138643706" cy="384.64" r="64.6" fill="rgb(61,245,196)" opacity=".12"/><circle cx="689.7895138643706" cy="384.64" r="54.6" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="689.7895138643706" y="391.37919999999997" text-anchor="middle" font-size="18.72" font-weight="800" fill="rgb(238,242,239)">Gemini</text></g><g><circle cx="510.21048613562937" cy="384.64" r="64.6" fill="rgb(61,245,196)" opacity=".12"/><circle cx="510.21048613562937" cy="384.64" r="54.6" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="510.21048613562937" y="391.37919999999997" text-anchor="middle" font-size="18.72" font-weight="800" fill="rgb(238,242,239)">Claude</text></g></svg></div><div class="g-mo"><svg viewBox="0 0 600 760" font-family="Pretendard Variable, Pretendard, sans-serif" role="img" aria-label="흩어진 도구 점들이 AI 직원을 거쳐 이어지며 하나의 큰 별자리가 되는 그림"><circle cx="271" cy="425" r="1.5" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="305" cy="446" r="0.8" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="378" cy="603" r="0.7" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="54" cy="615" r="1.3" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="589" cy="733" r="1.3" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="94" cy="11" r="1.1" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="114" cy="184" r="0.6" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="264" cy="640" r="1.1" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="300" cy="503" r="1.1" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="599" cy="757" r="1.4" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="189" cy="175" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="460" cy="304" r="1.4" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="575" cy="644" r="0.6" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="546" cy="357" r="1.6" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="44" cy="478" r="1.4" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="52" cy="253" r="1.6" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="71" cy="187" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="478" cy="135" r="1.2" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="114" cy="556" r="0.7" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="70" cy="320" r="0.8" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="583" cy="611" r="0.9" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="126" cy="300" r="1.5" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="60" cy="752" r="0.8" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="464" cy="250" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="54" cy="443" r="0.8" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="223" cy="344" r="1.6" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="345" cy="659" r="0.8" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="545" cy="622" r="0.8" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="444" cy="715" r="0.8" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="529" cy="459" r="1.0" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="23" cy="732" r="0.8" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="154" cy="626" r="1.2" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="105" cy="547" r="0.7" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="336" cy="648" r="1.2" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="550" cy="155" r="0.6" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="267" cy="46" r="0.8" fill="rgb(238,242,239)" opacity="0.16"/><circle cx="343" cy="100" r="1.0" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="588" cy="499" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="84" cy="27" r="0.6" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="421" cy="732" r="0.6" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="289" cy="555" r="0.9" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="45" cy="415" r="1.3" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="442" cy="535" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="211" cy="521" r="1.5" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="250" cy="601" r="1.5" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="375" cy="291" r="1.2" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="48" cy="486" r="1.6" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="437" cy="295" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="264" cy="637" r="0.7" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="18" cy="457" r="1.1" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="419" cy="378" r="1.2" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="153" cy="9" r="0.9" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="122" cy="129" r="1.5" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="265" cy="678" r="0.9" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="119" cy="327" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="528" cy="292" r="1.2" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="82" cy="377" r="1.4" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="427" cy="722" r="0.9" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="270" cy="209" r="0.8" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="375" cy="375" r="0.9" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="589" cy="344" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="524" cy="32" r="1.3" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="185" cy="602" r="0.6" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="273" cy="19" r="1.4" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="85" cy="36" r="1.2" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="378" cy="498" r="1.4" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="411" cy="151" r="1.1" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="6" cy="359" r="1.3" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="163" cy="263" r="1.3" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="369" cy="575" r="1.0" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="544" cy="66" r="1.5" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="78" cy="345" r="1.2" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="226" cy="432" r="1.5" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="567" cy="352" r="1.3" fill="rgb(238,242,239)" opacity="0.13"/><circle cx="433" cy="622" r="1.2" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="128" cy="684" r="1.6" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="322" cy="601" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="513" cy="265" r="0.7" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="330" cy="584" r="1.1" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="485" cy="49" r="1.4" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="201" cy="599" r="0.7" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="310" cy="550" r="1.4" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="567" cy="374" r="1.5" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="133" cy="400" r="0.9" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="383" cy="397" r="1.4" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="187" cy="290" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="125" cy="647" r="1.6" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="344" cy="153" r="1.1" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="363" cy="21" r="1.6" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="240" cy="609" r="1.2" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="415" cy="50" r="1.1" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="574" cy="702" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="76" cy="330" r="1.4" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="286" cy="241" r="0.8" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="555" cy="98" r="1.4" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="116" cy="173" r="1.3" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="213" cy="471" r="0.7" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="74" cy="388" r="0.9" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="318" cy="332" r="1.0" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="318" cy="121" r="0.8" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="383" cy="403" r="1.5" fill="rgb(238,242,239)" opacity="0.21"/><circle cx="514" cy="177" r="1.3" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="542" cy="240" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="131" cy="759" r="1.5" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="144" cy="552" r="0.9" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="499" cy="320" r="1.4" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="242" cy="521" r="0.6" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="409" cy="693" r="1.6" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="303" cy="576" r="1.1" fill="rgb(238,242,239)" opacity="0.23"/><circle cx="113" cy="54" r="0.7" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="331" cy="391" r="1.2" fill="rgb(238,242,239)" opacity="0.11"/><circle cx="111" cy="155" r="1.4" fill="rgb(238,242,239)" opacity="0.30"/><circle cx="556" cy="72" r="0.7" fill="rgb(238,242,239)" opacity="0.29"/><circle cx="277" cy="581" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="309" cy="327" r="1.2" fill="rgb(238,242,239)" opacity="0.08"/><circle cx="421" cy="642" r="0.8" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="444" cy="308" r="0.8" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="308" cy="12" r="1.5" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="423" cy="654" r="1.2" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="360" cy="383" r="1.6" fill="rgb(238,242,239)" opacity="0.26"/><circle cx="155" cy="693" r="1.3" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="489" cy="308" r="1.5" fill="rgb(238,242,239)" opacity="0.27"/><circle cx="417" cy="583" r="1.4" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="434" cy="54" r="0.9" fill="rgb(238,242,239)" opacity="0.18"/><circle cx="6" cy="270" r="1.2" fill="rgb(238,242,239)" opacity="0.22"/><circle cx="139" cy="718" r="1.3" fill="rgb(238,242,239)" opacity="0.15"/><circle cx="396" cy="433" r="1.1" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="600" cy="488" r="1.3" fill="rgb(238,242,239)" opacity="0.25"/><circle cx="588" cy="17" r="1.2" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="154" cy="305" r="0.7" fill="rgb(238,242,239)" opacity="0.12"/><circle cx="225" cy="75" r="0.9" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="330" cy="386" r="1.6" fill="rgb(238,242,239)" opacity="0.20"/><circle cx="597" cy="485" r="1.4" fill="rgb(238,242,239)" opacity="0.10"/><circle cx="359" cy="577" r="0.6" fill="rgb(238,242,239)" opacity="0.28"/><circle cx="96" cy="359" r="0.8" fill="rgb(238,242,239)" opacity="0.19"/><circle cx="367" cy="44" r="1.5" fill="rgb(238,242,239)" opacity="0.17"/><circle cx="316" cy="454" r="1.0" fill="rgb(238,242,239)" opacity="0.14"/><circle cx="393" cy="426" r="0.9" fill="rgb(238,242,239)" opacity="0.24"/><circle cx="178" cy="11" r="0.8" fill="rgb(238,242,239)" opacity="0.09"/><circle cx="94" cy="574" r="1.0" fill="rgb(238,242,239)" opacity="0.28"/><line x1="300.0" y1="287.2" x2="160.55156147104677" y2="199.86917040099186" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="160.55156147104677" cy="199.86917040099186" r="6" fill="rgb(61,245,196)"/><text x="160.55156147104677" y="182.26917040099187" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">검색</text><line x1="300.0" y1="287.2" x2="300.0" y2="126.39999999999998" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="300.0" cy="126.39999999999998" r="6" fill="rgb(61,245,196)"/><text x="300.0" y="108.79999999999998" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">문서 정리</text><line x1="300.0" y1="287.2" x2="439.44843852895326" y2="199.86917040099186" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="439.44843852895326" cy="199.86917040099186" r="6" fill="rgb(61,245,196)"/><text x="439.44843852895326" y="182.26917040099187" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">번역</text><line x1="393.5307436087194" y1="449.2" x2="538.885679839507" y2="372.09952451535787" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="538.885679839507" cy="372.09952451535787" r="6" fill="rgb(61,245,196)"/><text x="538.885679839507" y="354.49952451535785" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">이미지 생성</text><line x1="393.5307436087194" y1="449.2" x2="532.7876285372571" y2="529.5999999999999" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="532.7876285372571" cy="529.5999999999999" r="6" fill="rgb(61,245,196)"/><text x="532.7876285372571" y="560.3999999999999" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">영상 편집</text><line x1="393.5307436087194" y1="449.2" x2="399.4372413105538" y2="613.6313050836502" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="399.4372413105538" cy="613.6313050836502" r="6" fill="rgb(61,245,196)"/><text x="399.4372413105538" y="644.4313050836502" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">데이터 분석</text><line x1="206.46925639128062" y1="449.2" x2="200.5627586894462" y2="613.6313050836502" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="200.5627586894462" cy="613.6313050836502" r="6" fill="rgb(61,245,196)"/><text x="200.5627586894462" y="644.4313050836502" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">코드 작성</text><line x1="206.46925639128062" y1="449.2" x2="67.21237146274288" y2="529.5999999999999" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="67.21237146274288" cy="529.5999999999999" r="6" fill="rgb(61,245,196)"/><text x="67.21237146274288" y="560.3999999999999" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">자동 업로드</text><line x1="206.46925639128062" y1="449.2" x2="61.11432016049298" y2="372.09952451535787" stroke="rgb(61,245,196)" stroke-opacity=".45" stroke-width="1.5"/><circle cx="61.11432016049298" cy="372.09952451535787" r="6" fill="rgb(61,245,196)"/><text x="61.11432016049298" y="354.49952451535785" text-anchor="middle" font-size="17.16" fill="rgb(238,242,239)" font-weight="600">예약 관리</text><path d="M61,372 L161,200 L300,126 L439,200 L539,372 L533,530 L399,614 L201,614 L67,530 Z" fill="rgb(61,245,196)" fill-opacity=".06" stroke="rgb(61,245,196)" stroke-opacity=".35" stroke-dasharray="2 7" stroke-width="2"/><line x1="300.0" y1="395.2" x2="300.0" y2="287.2" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><line x1="300.0" y1="395.2" x2="393.5307436087194" y2="449.2" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><line x1="300.0" y1="395.2" x2="206.46925639128062" y2="449.2" stroke="rgb(238,242,239)" stroke-opacity=".3" stroke-width="2"/><circle cx="300.0" cy="395.2" r="41.8" fill="rgb(238,242,239)"/><text x="300.0" y="402.9" text-anchor="middle" font-size="20.9" font-weight="900" fill="rgb(13,13,13)">관리자</text><g><circle cx="300.0" cy="287.2" r="56.2" fill="rgb(61,245,196)" opacity=".12"/><circle cx="300.0" cy="287.2" r="46.2" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="300.0" y="292.9024" text-anchor="middle" font-size="15.84" font-weight="800" fill="rgb(238,242,239)">ChatGPT</text></g><g><circle cx="393.5307436087194" cy="449.2" r="56.2" fill="rgb(61,245,196)" opacity=".12"/><circle cx="393.5307436087194" cy="449.2" r="46.2" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="393.5307436087194" y="454.9024" text-anchor="middle" font-size="15.84" font-weight="800" fill="rgb(238,242,239)">Gemini</text></g><g><circle cx="206.46925639128062" cy="449.2" r="56.2" fill="rgb(61,245,196)" opacity=".12"/><circle cx="206.46925639128062" cy="449.2" r="46.2" fill="rgb(13,13,13)" stroke="rgb(61,245,196)" stroke-width="2.5"/><text x="206.46925639128062" y="454.9024" text-anchor="middle" font-size="15.84" font-weight="800" fill="rgb(238,242,239)">Claude</text></g></svg></div></div><p class="g-end reveal">그 능력이 모이면, 결국 <span class="text-mint">큰 그림</span>이 됩니다.</p>
+      </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 10 추천 대상 -->
+  <!-- ===================================================== -->
+  <!-- 나중에 다시 쓸 예정: hidden 속성만 지우면 다시 보임 (folio order에도 audience 다시 추가) -->
+  <section id="audience" class="border-t border-ink-line bg-ink-2 py-24 md:py-32" hidden>
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        이런 분들을 위해<br />준비했습니다.
+      </h2>
+      <p class="reveal mt-4 text-fg-3">해당되는 항목을 눌러 체크해 보세요.</p>
+
+      <ul class="reveal mt-10 space-y-2" id="checklist">
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">AI를 검색과 질문 용도로만 사용하고 계신 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">개발 지식이 없어 아이디어를 포기했던 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">반복적인 업무에 너무 많은 시간을 소비하는 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">외주 개발 비용이 부담스러운 자영업자</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">혼자서 새로운 사업을 시작하고 싶은 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">AI의 발전 속도에 막연한 불안감을 느끼는 분</span></label></li>
+        <li><label class="check flex cursor-pointer items-center gap-4 rounded-xl border border-ink-line bg-ink-card p-5 transition hover:border-fg/20">
+          <input type="checkbox" class="sr-only" /><span class="box flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-fg/25 transition"><svg class="h-4 w-4 text-ink opacity-0 transition" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <span class="label text-fg-2 transition">나만의 프로그램을 직접 만들어보고 싶은 분</span></label></li>
+      </ul>
+
+      <div class="mt-6 flex items-center justify-between rounded-xl border border-ink-line px-5 py-4 font-mono text-sm" aria-live="polite">
+        <span class="text-fg-4"><span id="check-count" class="text-fg">0</span> / 7</span>
+        <span id="check-msg" class="text-fg-5">3개 이상이면 이 강의가 맞습니다</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 교육 철학 문장 + 08 커리큘럼 -->
+  <!-- 페이지 넘김: 앞 페이지(문장)가 고정되고 커리큘럼이 덮으며 올라옴 -->
+  <!-- ===================================================== -->
+  <div class="dz-turn dz-turn-cur">
+    <div class="dz-p1">
+      <div class="dz-p1-in">
+        <p class="dz-lead">다른 강의는<br class="md:hidden" /> <b>필요할 것 같은 것</b>을<br class="md:hidden" /> 가르칩니다.</p>
+        <p class="dz-lead dz-lead-2">하지만 AI 시대에서는<br /> 필요한 걸<br class="md:hidden" /> <em>스스로 찾아야</em> 합니다.</p>
+      </div>
+      <span class="dz-dim" aria-hidden="true"></span>
+    </div>
+  <section id="curriculum" class="cur-under dz-cover bg-ink py-24 md:py-32">
+    <div class="cur-in mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        4주 동안,<br />무엇이 달라질까요?
+      </h2>
+      <p class="cw-lead">AI에게 일을 맡기는 방법부터<br />나만의 서비스를 만들고 고객을 만나는 과정까지.</p>
+      <p class="cw-note">여러분이 만들고 싶은 아이디어를 중심으로 진행하는<br class="md:hidden" /> <b>1:1 실전 프로젝트</b>입니다.</p>
+
+      <div class="mt-14 space-y-4">
+        <details class="group overflow-hidden rounded-2xl border border-ink-line bg-ink-card" open>
+          <summary class="cw-sum">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">01</span>
+            <div><p class="cw-week">WEEK 01</p><p class="cw-title">나만의 AI 개발팀 구축하기</p></div>
+            <span class="acc-icon text-2xl text-fg-4 transition">+</span>
+          </summary>
+          <div class="cw-body cw-media">
+            <div class="cw-grid">
+              <figure class="cw-demo">
+                <video class="cw-video" muted loop playsinline preload="none" width="828" height="524" poster="assets/reels-claude.png" aria-label="Claude Code로 인스타 릴스 예약 시스템을 만드는 시연">
+                  <source src="assets/reels-claude.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <div class="cw-text">
+                <p class="cw-tag">AI를 활용하는 사람에서 <span class="text-mint">AI를 이끄는 관리자</span>로.</p>
+              <p class="cw-desc">개발 지식이 없는 사람도 AI에게 업무를 지시하고, 결과물을 검토하며 프로젝트를 주도할 수 있는 역량을 기릅니다.</p>
+              <ul class="cw-list">
+                <li>Claude Code 설치 및 개발 환경 구축</li>
+                <li>AI의 작업 능력을 확장하는 필수 Skills 및 MCP 활용</li>
+                <li>프로젝트별 작업 규칙과 기억 체계 구축</li>
+                <li>AI에게 정확하게 업무를 지시하는 방법</li>
+                <li>AI가 잘못된 방향으로 작업할 때 통제하는 방법</li>
+                <li>여러 AI를 활용한 역할 분담 및 교차 검증</li>
+                <li>오류 해결, 작업 기록 관리 및 이전 버전 복구</li>
+                <li>불필요한 AI 사용 비용 줄이는 방법</li>
+              </ul>
+              </div>
+            </div>
+            <div class="cw-res"><p class="cw-res-k">1주차 결과물</p><p class="cw-res-v">나만의 AI 개발 환경 및 업무 지시 시스템 구축</p></div>
+          </div>
+        </details>
+
+        <details class="group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="cw-sum">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">02</span>
+            <div><p class="cw-week">WEEK 02</p><p class="cw-title">내 아이디어를 사업으로 설계하기</p></div>
+            <span class="acc-icon text-2xl text-fg-4 transition">+</span>
+          </summary>
+          <div class="cw-body cw-media">
+            <div class="cw-grid">
+              <figure class="cw-demo">
+                <video class="cw-video cw-video-w2" muted loop playsinline preload="none" width="818" height="556" poster="assets/reels-design.png" aria-label="릴스 예약 캘린더에서 게시 날짜와 시간을 조정하는 설계 예시">
+                  <source src="assets/reels-design.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <div class="cw-text">
+                <p class="cw-tag">무엇을 만들지부터 어떻게 판매할지까지, <span class="cw-keep text-mint">함께 설계합니다.</span></p>
+              <p class="cw-desc">개인의 경험과 목표, 관심 분야를 분석하고 실제 서비스로 발전시킬 수 있도록 <span class="cw-keep">1:1 맞춤형</span> 개발 계획을 수립합니다.</p>
+              <ul class="cw-list">
+                <li>개인별 목표 분석 및 아이템 선정</li>
+                <li>AI를 활용한 시장 수요 및 경쟁 서비스 조사</li>
+                <li>고객이 실제로 돈을 지불하는 이유 분석</li>
+                <li>경쟁 서비스 벤치마킹 및 차별화 전략 수립</li>
+                <li>아이템에 필요한 AI 도구 및 Skills 구성</li>
+                <li>서비스 기능 명세서 및 개발 지시서 작성</li>
+                <li>수익 구조와 예상 운영 비용 설계</li>
+                <li>프로젝트 초기 구조 및 프로토타입 제작</li>
+              </ul>
+              </div>
+            </div>
+            <div class="cw-res"><p class="cw-res-k">2주차 결과물</p><p class="cw-res-v">개인 맞춤형 사업 기획서 + 서비스 설계도 + 초기 프로토타입</p></div>
+          </div>
+        </details>
+
+        <details class="group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="cw-sum">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">03</span>
+            <div><p class="cw-week">WEEK 03</p><p class="cw-title">실제 판매할 수 있는 서비스 만들기</p></div>
+            <span class="acc-icon text-2xl text-fg-4 transition">+</span>
+          </summary>
+          <div class="cw-body cw-media">
+            <div class="cw-grid">
+              <figure class="cw-demo">
+                <video class="cw-video cw-video-w3" muted loop playsinline preload="none" width="876" height="610" poster="assets/reels-studio.png" aria-label="릴스 캡션을 입력하고 게시 시간을 예약하는 시연">
+                  <source src="assets/reels-studio.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <div class="cw-text">
+                <p class="cw-tag">머릿속에만 존재하던 아이디어가 <span class="cw-keep text-mint">실제로 작동하기 시작합니다.</span></p>
+              <p class="cw-desc">지난주 설계한 아이템을 바탕으로 고객이 직접 사용할 수 있는 첫 번째 서비스를 제작합니다.</p>
+              <ul class="cw-list">
+              <li>벤치마킹 자료를 활용한 UI와 UX 설계</li>
+              <li>AI를 활용한 디자인 제작 및 디테일 개선</li>
+              <li>서비스 핵심 기능 구현</li>
+              <li>API 및 데이터베이스 연동</li>
+              <li>회원가입, 로그인 등 필요한 기능 구축</li>
+              <li>실제 사용자 관점에서 오류 및 사용성 검수</li>
+              <li>서비스 배포 및 도메인 연결</li>
+              <li>판매 페이지와 고객 신청과 결제 동선 구축</li>
+              </ul>
+              </div>
+            </div>
+            <div class="cw-res"><p class="cw-res-k">3주차 결과물</p><p class="cw-res-v">실제로 접속하고 사용할 수 있는 나만의 서비스</p></div>
+          </div>
+        </details>
+
+        <details class="group overflow-hidden rounded-2xl border border-ink-line bg-ink-card">
+          <summary class="cw-sum">
+            <span class="outline-num text-5xl font-black leading-none md:text-7xl">04</span>
+            <div><p class="cw-week">WEEK 04</p><p class="cw-title">고객을 찾고, 반복되는 일을 자동화하기</p></div>
+            <span class="acc-icon text-2xl text-fg-4 transition">+</span>
+          </summary>
+          <div class="cw-body cw-media">
+            <div class="cw-grid">
+              <figure class="cw-demo">
+                <video class="cw-video cw-video-w4" muted loop playsinline preload="none" width="948" height="606" poster="assets/reels-hermes.png" aria-label="텔레그램 AI 비서가 릴스 게시와 고객 문의를 알리고 체험 신청 링크를 보내는 시연">
+                  <source src="assets/reels-hermes.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <div class="cw-text">
+                <p class="cw-tag">서비스를 만든 이후, <span class="cw-keep text-mint">어떻게 알리고 운영해야 할까요?</span></p>
+              <p class="cw-desc">잠재 고객을 찾고 서비스를 알리는 방법부터 혼자서도 운영할 수 있도록 반복적인 업무를 자동화하는 방법까지 배웁니다.</p>
+              <ul class="cw-list">
+              <li>내 서비스의 잠재 고객 찾기</li>
+              <li>고객이 반응하는 콘텐츠 및 경쟁 계정 분석</li>
+              <li>AI를 활용한 마케팅 전략 수립</li>
+              <li>고객의 관심을 끄는 상세페이지 및 판매 문구 제작</li>
+              <li>인스타그램 릴스와 블로그 콘텐츠 제작 자동화</li>
+              <li>고객 문의 및 신청 내역 관리 자동화</li>
+              <li>텔레그램을 활용한 나만의 관리 비서 구축</li>
+              <li>서비스 유지보수 및 향후 30일 실행 계획 수립</li>
+              </ul>
+              </div>
+            </div>
+            <div class="cw-res"><p class="cw-res-k">4주차 결과물</p><p class="cw-res-v">고객 유입을 위한 콘텐츠 + 개인별 업무 자동화 시스템 + 운영 계획서</p></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 강의 이력 (시안 21 C안: 사진 타일) -->
+  <!-- ===================================================== -->
+  <section id="teaching" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="tc-head">
+        <div>
+          <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">초등학생부터 60대까지,<br /><span class="text-mint">눈높이</span>를 맞춰 왔습니다.</h2>
+          <p class="reveal tc-sub">수백 명을 경험했습니다.</p>
+        </div>
+        <p class="reveal tc-lead">나이도, 배경도, 배우는 속도도 모두 달랐습니다.<br />그래서 처음 배우는 분들도 쉽게 이해시켜드리고 있습니다.</p>
+      </div>
+      <div class="tc-tiles">
+        <div class="reveal tc-tile tc-big tc-slides">
+          <!-- 강의 현장 사진이 천천히 바뀜 (화면에 보일 때만, 모션 줄이기 설정에서는 첫 장만) -->
+          <img class="is-on" src="assets/images/teach/samsung-1.jpg" alt="삼성전자 AI 클래스 교실 강의" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/images/teach/corporate.jpg" alt="계단식 강의장에서 진행한 기업 특강" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/images/teach/samsung-8.jpg" alt="초등학교 교실에서 진행한 AI 수업" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/images/teach/youth-center.jpg" alt="청년센터에서 진행한 강의" width="1600" height="1067" loading="lazy" decoding="async" />
+          <img src="assets/images/teach/samsung-vision.jpg" alt="태블릿으로 실습하는 학생들 사이에서 진행한 수업" width="1600" height="1200" loading="lazy" decoding="async" />
+          <div class="tc-txt"><p class="tc-num">100<small>회+</small></p><p class="tc-lbl">삼성전자 AI 클래스 외 단체 특강</p></div>
+        </div>
+        <div class="reveal tc-tile tc-wide">
+          <img src="assets/images/teach/one-on-one.jpg" alt="노트북을 앞에 두고 진행하는 1:1 사진 교육" width="1366" height="768" loading="lazy" decoding="async" />
+          <div class="tc-txt"><p class="tc-num">300<small>명+</small></p><p class="tc-lbl">1:1 사진 교육 수강생</p></div>
+        </div>
+        <div class="reveal tc-tile">
+          <img src="assets/images/teach/gtq.jpg" alt="GTQ 자격증 강의 컴퓨터 실습실" width="1600" height="900" loading="lazy" decoding="async" />
+          <div class="tc-txt"><p class="tc-num tc-word">GTQ 1급</p><p class="tc-lbl">자격증 전문 강사</p></div>
+        </div>
+        <div class="reveal tc-tile">
+          <img src="assets/images/teach/judge.jpg" alt="AI 활용 그림그리기 대회 심사위원 단체 사진" width="1200" height="903" loading="lazy" decoding="async" />
+          <div class="tc-txt"><p class="tc-num tc-word">심사위원</p><p class="tc-lbl">AI 활용 그림그리기 대회</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 차별화: 딱 1명만 가르칩니다 (강의 이력 뒤: 경험에서 나온 결론) -->
+  <!-- ===================================================== -->
+  <!-- 시안 C: 1:1 수업 사진이 화면 가득 커지며 결론 문장 -->
+  <section id="zoom" class="zm">
+    <div class="zm-stage">
+      <img class="zm-img" src="assets/images/teach/one-on-one.jpg" alt="노트북을 앞에 두고 진행하는 1:1 사진 교육" width="1366" height="768" decoding="async" />
+      <div class="zm-text">
+        <p class="br-a">수백 명을 가르치며 알게 된 게 있습니다.</p>
+        <p class="br-b">같은 내용을 배워도,<br class="md:hidden" /> 결과는 사람마다 달랐습니다.</p>
+        <p class="br-c">끝까지 해낸 분들 곁에는<br />항상 <span class="text-mint">옆에서 봐주는 사람</span>이 있었습니다.</p>
+      </div>
+    </div>
+  </section>
+  <section id="one" class="dz dz-one-sec bg-ink">
+    <div class="dz-p2">
+      <div class="dz-bg" aria-hidden="true"><canvas></canvas></div>
+      <div class="dz-nums">
+        <div class="dz-side dz-l"><p class="v">50<small>명</small></p><p class="l">한 번에 듣는 강의</p></div>
+        <p class="dz-one">1<small>명</small></p>
+        <div class="dz-side dz-r"><p class="v">20<small>명</small></p><p class="l">소규모 강의</p></div>
+      </div>
+      <p class="dz-tag">바이브 메이커</p>
+      <h3 class="dz-t">딱 1명만 제대로 가르칩니다.</h3>
+      <p class="dz-s">20명, 50명이 아니라 단 한 명을 실전형 인재로 만듭니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 07 교육 철학 -->
+  <!-- ===================================================== -->
+  <section id="philosophy" class="border-t border-ink-line bg-ink-2 py-24 md:py-32">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+        강의가 끝난 이후가<br />더 중요합니다.
+      </h2>
+
+      <div class="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
+        <p class="reveal text-2xl font-bold leading-snug sm:text-3xl">
+          강의를 보고 따라 할 때는 되는데,<br />막상 혼자 하려고 하면 막히시나요?
+        </p>
+        <div class="reveal space-y-5 text-[15px] leading-relaxed text-fg-3 md:text-base md:pt-2">
+          <p>저 역시 독학을 하면서 수없이 경험했던 문제입니다.</p>
+          <p>그래서 이번 강의에서는 결과물을 만드는 과정과 함께 <strong class="text-fg">혼자서 새로운 문제를 해결하는 방법</strong>까지 알려드리려고 합니다.</p>
+        </div>
+      </div>
+
+      <!-- 에러 메시지 모양 카드 -->
+      <div class="mt-16 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-fg-4">Error 01</p>
+          <p class="mt-3 font-sans text-base font-semibold">AI가 원하는 결과를 만들어주지 않을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-fg-4">Error 02</p>
+          <p class="mt-3 font-sans text-base font-semibold">갑자기 프로그램이 작동하지 않을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-fg-4">Error 03</p>
+          <p class="mt-3 font-sans text-base font-semibold">어떤 명령어를 입력해야 할지 모를 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-fg-4">Error 04</p>
+          <p class="mt-3 font-sans text-base font-semibold">새로운 기능을 추가하고 싶을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal rounded-xl border border-ink-line bg-ink-card p-6 font-mono">
+          <p class="text-[11px] text-fg-4">Error 05</p>
+          <p class="mt-3 font-sans text-base font-semibold">처음 보는 AI 도구가 등장했을 때</p>
+          <p class="mt-4 text-[12px] text-mint">→ 해결하는 방법을 배웁니다</p>
+        </article>
+        <article class="reveal flex flex-col justify-center rounded-xl border border-mint/30 bg-mint/[0.06] p-6">
+          <p class="text-lg font-bold leading-snug">강의가 끝난 후에도<br />스스로 만들 수 있도록.</p>
+          <p class="mt-3 text-sm text-fg-3">이것이 이번 교육의 가장 큰 목표입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 09 수강 혜택 -->
+  <!-- ===================================================== -->
+  <section id="benefits" class="border-t border-ink-line bg-ink py-24 md:py-32">
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[1fr_1.3fr] md:items-center">
+      <div>
+        <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+          제가 독학하며<br />쌓아온 것들을<br />공유합니다.
+        </h2>
+        <p class="reveal mt-6 text-fg-3">수강생 전원에게 아래 자료를 드립니다.</p>
+      </div>
+
+      <!-- 실제 제공 가능한 자료로 확정 후 수정 -->
+      <pre class="reveal overflow-x-auto rounded-2xl border border-ink-line bg-ink-card p-6 text-[12px] leading-8 sm:p-8 sm:text-[14px]"><code class="font-mono"><span class="text-fg-4">vibe-coding-kit/</span>
+<span class="text-fg-5">├──</span> <span class="text-mint">prompts/</span> <span class="font-sans text-fg-2">실전 바이브 코딩 프롬프트 모음</span>
+<span class="text-fg-5">├──</span> <span class="text-mint">templates/</span> <span class="font-sans text-fg-2">프로젝트 기획 및 설계 템플릿</span>
+<span class="text-fg-5">├──</span> <span class="text-mint">debug/</span> <span class="font-sans text-fg-2">오류 해결을 위한 명령어 모음</span>
+<span class="text-fg-5">├──</span> <span class="text-mint">cost-saving.md</span> <span class="font-sans text-fg-2">AI 사용 비용 절약 가이드</span>
+<span class="text-fg-5">├──</span> <span class="text-mint">examples/</span> <span class="font-sans text-fg-2">실제 프로젝트 예제 파일</span>
+<span class="text-fg-5">└──</span> <span class="text-mint">ideas_30.md</span> <span class="font-sans text-fg-2">1인 사업자를 위한 서비스 아이디어 30선</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 11 FAQ -->
+  <!-- ===================================================== -->
+  <section id="faq" class="border-t border-ink-line bg-ink-2 py-24 md:py-32">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="reveal text-3xl font-black leading-tight tracking-tight sm:text-5xl">자주 묻는 질문</h2>
+
+      <!-- 답변은 운영자 확정 문구로 교체 -->
+      <div class="reveal mt-12 divide-y divide-ink-line border-y border-ink-line">
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">컴퓨터를 잘 다루지 못해도 가능한가요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">영어를 못해도 괜찮나요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">코딩을 한 번도 해본 적이 없는데 가능한가요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">AI 구독료는 별도로 필요한가요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">노트북 사양은 어느 정도여야 하나요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">수업 외에 얼마나 연습해야 하나요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">강의가 끝난 후 혼자서도 만들 수 있나요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-6 text-base font-semibold transition-colors hover:text-mint sm:text-lg">실제 사업에 활용할 수 있나요?<span class="acc-icon text-2xl font-normal text-fg-4 transition">+</span></summary>
+          <p class="mt-4 text-fg-4">답변 작성 예정</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 12 마지막 메시지 + 수강 신청 -->
+  <!-- ===================================================== -->
+  <section id="apply" class="relative overflow-hidden border-t border-ink-line bg-ink py-24 md:py-36">
+    <div class="relative mx-auto max-w-6xl px-5">
+
+      <!-- 1년 전 / 지금: 메인과 대칭 -->
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="reveal rounded-2xl border border-ink-line bg-ink-card p-8 md:p-10">
+          <p class="text-sm text-fg-4">1년 전의 저</p>
+          <p class="mt-5 text-2xl font-bold leading-snug text-fg-3 sm:text-3xl">AI 때문에<br />제 일이 사라질까 봐<br />걱정했습니다.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-mint/30 bg-mint/[0.06] p-8 md:p-10">
+          <p class="text-sm text-mint">지금의 저</p>
+          <p class="mt-5 text-2xl font-bold leading-snug sm:text-3xl">AI로<br />어떤 일을 새롭게 만들어볼까<br />고민합니다.</p>
+        </div>
+      </div>
+
+      <div class="reveal mx-auto mt-24 max-w-2xl space-y-5 text-center text-[15px] leading-relaxed text-fg-3 md:text-lg">
+        <p>제가 특별한 사람이어서 가능했던 것은 아닙니다.</p>
+        <p>수없이 질문하고, 실패하고, 다시 수정하는 과정을 반복했을 뿐입니다.</p>
+        <p>제가 1년 동안 독학하며 겪었던 시행착오를 여러분은 조금 더 짧은 시간 안에 경험하고 넘어갈 수 있었으면 좋겠습니다.</p>
+      </div>
+
+      <div class="reveal mt-20 text-center">
+        <p class="text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+          4주 후, 여러분의 첫 번째 아이디어가<br />
+          실제로 작동하는 모습을 만나보세요.
+        </p>
+        <!-- 신청 링크(결제 페이지 또는 신청 폼) 확정 후 href 교체 -->
+        <a href="#" class="mt-12 inline-flex items-center gap-3 rounded-full bg-mint px-10 py-5 text-lg font-bold text-ink shadow-[0_12px_32px_-12px_rgb(var(--c-mint)/0.5)] transition hover:brightness-110">
+          바이브 코딩 입문 강좌 신청하기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-ink-line bg-deep pb-28 pt-16 text-fg/60 md:pb-16">
+    <div class="mx-auto max-w-6xl px-5 text-sm leading-relaxed">
+      <p class="mb-6 text-lg font-bold tracking-tight text-fg">VIBE MAKER</p>
+      <p class="mb-3 font-semibold text-fg/80">바이브 메이커</p>
+      <p>서울특별시 관악구 남부순환로 1921-1, 401-A4호 (봉천동, 범산빌딩)</p>
+      <p>대표자: 오준석 <span class="mx-2 text-fg/20">|</span> 사업자등록번호: 850-38-01085</p>
+      <p>통신판매업 신고번호: 제 2026-서울관악-1164 호</p>
+      <p>대표번호: <a href="tel:0504-2011-0469" class="hover:text-fg">0504-2011-0469</a></p>
+      <p>이메일: <a href="mailto:vibemaker001@gmail.com" class="underline hover:text-fg">vibemaker001@gmail.com</a></p>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-fg/10 pt-6">
+        <a href="privacy.html" class="hover:text-fg">개인정보처리방침</a>
+        <a href="terms.html" class="hover:text-fg">이용약관</a>
+        <a href="refund.html" class="hover:text-fg">환불정책</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 신청 바 (03 증명 이후 등장, 12 신청 섹션에서 숨김) -->
+  <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-ink-line bg-ink p-3 md:hidden">
+    <a href="#apply" class="block rounded-full bg-mint py-3.5 text-center text-[15px] font-bold text-ink">바이브 코딩 입문 강좌 신청하기</a>
+  </div>
+
+  <script src="assets/seoul-reel/reel.js" defer></script>
+  <script src="assets/ai-panel/panel.js" defer></script>
+  <script>
+    // 스크롤 등장 + 사진 흑백 전환
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
+    document.querySelectorAll('.reveal, .fade-photo').forEach((el) => io.observe(el));
+
+    // 03 누적 매출 + 마무리 메시지: 처음 들어올 때 한 번. 스크롤을 붙잡지 않음
+    {
+      const sum = document.querySelector('[data-pf-sum]');
+      const end = document.querySelector('[data-pf-end]');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const val = sum.querySelector('.val');
+      const fmt = (n) => n.toLocaleString('ko-KR');
+      end.classList.add('pf-wait');
+      const showEnd = () => { if (end.classList.contains('pf-wait')) end.classList.replace('pf-wait', 'is-in'); };
+      let armed = false, endSeen = false;
+      const count = () => {
+        const target = 3200, dur = 1600, t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+          val.textContent = fmt(Math.round(target * e));
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      if (!still) val.textContent = '0';
+      const sumOb = new IntersectionObserver(([e]) => {
+        if (!(e.isIntersecting || e.boundingClientRect.top < 0)) return;
+        sumOb.disconnect();
+        sum.classList.replace('pf-wait', 'is-in');
+        if (still || e.boundingClientRect.top < 0) { val.textContent = fmt(3200); armed = true; showEnd(); return; }
+        setTimeout(count, 400);
+        // 카운트업이 끝나갈 무렵 마무리 메시지
+        setTimeout(() => { armed = true; if (endSeen) showEnd(); }, 1600);
+      }, { threshold: 0.6 });
+      sumOb.observe(sum);
+      // 마무리 메시지가 화면에 보이면 카운트업 끝을 기다렸다가, 화면 가운데까지 올라왔거나 이미 지나갔으면 바로
+      new IntersectionObserver(([e]) => {
+        endSeen = e.isIntersecting;
+        if (e.boundingClientRect.top < 0 || (endSeen && (armed || still))) showEnd();
+      }, { threshold: 0.25 }).observe(end);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting || e.boundingClientRect.top < 0) showEnd(); },
+        { rootMargin: '0px 0px -50% 0px' }).observe(end);
+    }
+
+    // 숫자 카운트업
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    const countIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = Number(el.dataset.count);
+        countIo.unobserve(el);
+        if (reduce) { el.textContent = fmt(target); return; }
+        const start = performance.now();
+        const dur = 1400;
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach((el) => countIo.observe(el));
+
+    // 04 AI 직원: 버튼 하나가 오른쪽 패널(mode), 왼쪽 문구, 아래 예시를 함께 바꿈. 높이는 겹쳐 쌓아 고정
+    {
+      const work = document.querySelector('vibe-work');
+      const btns = [...document.querySelectorAll('.aw-btn')];
+      const copies = document.querySelectorAll('.aw-c');
+      const panels = document.querySelectorAll('.aw-panels .panel');
+      const select = (i) => {
+        btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+        copies.forEach((c, j) => { c.classList.toggle('on', i === j); c.toggleAttribute('aria-hidden', i !== j); });
+        panels.forEach((p, j) => { p.classList.toggle('is-off', i !== j); p.toggleAttribute('aria-hidden', i !== j); p.inert = i !== j; });
+        if (work.getAttribute('mode') !== String(i)) work.setAttribute('mode', i);
+      };
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => select(i));
+        b.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          const n = (i + d + btns.length) % btns.length; select(n); btns[n].focus();
+        });
+      });
+      select(0);
+    }
+
+    // 04 콘텐츠 제작 01 시연 영상: 선택돼 있고 30% 이상 보일 때만 무음 재생. 직접 멈추면 자동 재개 안 함
+    {
+      document.querySelectorAll('[data-rs-demo]').forEach((fig) => {
+        const video = fig.querySelector('video');
+        const btn = fig.querySelector('.rs-toggle');
+        const panel = fig.closest('.panel');
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let visible = false, userPaused = still;
+        const setBtn = (playing) => {
+          btn.dataset.state = playing ? 'playing' : 'paused';
+          btn.setAttribute('aria-label', playing ? '시연 영상 일시정지' : '시연 영상 재생');
+        };
+        const active = () => !panel.classList.contains('is-off') && !fig.hidden;
+        const restart = fig.hasAttribute('data-restart');
+        const sync = () => {
+          if (restart && !active() && video.currentTime > 0) video.currentTime = 0;
+          if (!userPaused && visible && active() && !document.hidden) {
+            video.play().then(() => setBtn(true)).catch(() => setBtn(false));
+          } else { video.pause(); setBtn(false); }
+        };
+        // 크게 보기: 카드 전체를 전체 화면으로 (휴대폰은 가로로 돌리면 대화가 크게 보임)
+        const zoom = fig.querySelector('.rs-zoom');
+        if (zoom) zoom.addEventListener('click', () => {
+          const frame = fig.querySelector('.rs-frame');
+          if (frame.requestFullscreen) frame.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {});
+          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+        btn.addEventListener('click', () => {
+          if (video.paused) { userPaused = false; visible = true; sync(); }
+          else { userPaused = true; video.pause(); setBtn(false); }
+        });
+        const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.3 });
+        io.observe(video);
+        const mo = new MutationObserver(sync);
+        mo.observe(panel, { attributes: true, attributeFilter: ['class'] });
+        mo.observe(fig, { attributes: true, attributeFilter: ['hidden'] });
+        document.addEventListener('visibilitychange', sync);
+        setBtn(false);
+        // 페이지를 떠날 때 observer와 이벤트 정리
+        addEventListener('pagehide', () => { io.disconnect(); mo.disconnect(); document.removeEventListener('visibilitychange', sync); video.pause(); }, { once: true });
+      });
+
+    }
+
+    // 차별화 페이지 넘김: 다음 페이지가 올라올수록 앞 페이지를 살짝 줄이고 어둡게
+    (() => {
+      const turn = document.querySelector('.dz-turn');
+      if (!turn || reduce) return;
+      const inner = turn.querySelector('.dz-p1-in'), dim = turn.querySelector('.dz-dim'), p2 = turn.querySelector('.dz-cover');
+      let ticking = false;
+      const draw = () => {
+        ticking = false;
+        const h = window.innerHeight, top = p2.getBoundingClientRect().top;
+        const k = Math.min(1, Math.max(0, 1 - top / h));
+        inner.style.transform = `scale(${1 - k * 0.06})`;
+        dim.style.opacity = String(k * 0.6);
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      draw();
+    })();
+
+    // 06 커리큘럼 시연 영상(1~4주차): 펼쳐져 있고 화면에 보일 때만 재생, 접으면 정지하고 처음으로
+    (() => {
+      document.querySelectorAll('.cw-video').forEach((v) => {
+        const det = v.closest('details');
+        if (!det) return;
+        let seen = false;
+        const sync = () => {
+          if (det.open && seen && !document.hidden && !reduce) {
+            if (v.preload !== 'auto') { v.preload = 'auto'; }
+            const p = v.play(); if (p && p.catch) p.catch(() => {});
+          } else {
+            v.pause();
+            if (!det.open) { try { v.currentTime = 0; } catch (e) {} }
+          }
+        };
+        det.addEventListener('toggle', sync);
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(v);
+        document.addEventListener('visibilitychange', sync);
+        addEventListener('pagehide', () => v.pause());
+      });
+    })();
+
+    // 강의 이력 큰 칸: 강의 현장 사진을 3.5초마다 천천히 바꿈 (보일 때만, 모션 줄이기면 첫 장 고정)
+    (() => {
+      const box = document.querySelector('.tc-slides');
+      if (!box || reduce) return;
+      const imgs = [...box.querySelectorAll('img')];
+      if (imgs.length < 2) return;
+      let i = 0, timer = 0;
+      const next = () => {
+        imgs[i].classList.remove('is-on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('is-on');
+      };
+      const start = () => { if (!timer) timer = setInterval(next, 3500); };
+      const stop = () => { clearInterval(timer); timer = 0; };
+      let seen = false;
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen) { imgs.forEach((im) => { im.loading = 'eager'; }); start(); } else stop();
+      }, { threshold: 0.2 }).observe(box);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (seen) start(); });
+    })();
+
+    // 시안 C: 1:1 사진이 작은 칸 크기에서 화면 가득 커지고 어두워진 뒤 문장 세 줄이 차례로 나옴
+    (() => {
+      const sec = document.querySelector('.zm');
+      if (!sec) return;
+      const img = sec.querySelector('.zm-img'), lines = [...sec.querySelectorAll('.zm-text p')];
+      const set = (p) => {
+        const k = Math.min(1, p / 0.45), e = 1 - Math.pow(1 - k, 3);
+        const w0 = Math.min(innerWidth * 0.86, 560), h0 = w0 * 0.56;
+        img.style.width = (w0 + (innerWidth - w0) * e) + 'px';
+        img.style.height = (h0 + (innerHeight - h0) * e) + 'px';
+        img.style.borderRadius = (12 * (1 - e)) + 'px';
+        img.style.filter = `brightness(${0.62 - 0.4 * e})`;
+        lines.forEach((l, i) => l.classList.toggle('off', p < 0.45 + i * 0.12));
+      };
+      if (reduce) { set(1); return; }
+      const draw = () => { const r = sec.getBoundingClientRect(); set(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); };
+      addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+      addEventListener('resize', draw);
+      draw();
+    })();
+    // 1명 페이지 배경: 촘촘한 점 위로 1명에서 민트 물결이 잔잔하게 퍼짐 (보일 때만 그림)
+    (() => {
+      const p2 = document.querySelector('.dz-p2'), cv = p2 && p2.querySelector('.dz-bg canvas'), one = p2 && p2.querySelector('.dz-one');
+      if (!cv || !cv.getContext) return;
+      const cx = cv.getContext('2d');
+      let W = 0, H = 0, ox = 0, oy = 0, raf = 0, on = false, t0 = performance.now();
+      let dots = null, last = 0;
+      const fit = () => {
+        const r = p2.getBoundingClientRect(), o = one.getBoundingClientRect();
+        W = r.width; H = r.height; cv.width = W; cv.height = H;
+        ox = o.left - r.left + o.width * .45; oy = o.top - r.top + o.height * .5;
+        const mob = W < 768, s = mob ? 12 : 15, reach = mob ? W * .95 : W * .42, list = [];
+        for (let y = s / 2; y < H; y += s) for (let x = s / 2; x < W; x += s) {
+          const d = Math.hypot(x - ox, (y - oy) * 1.2);
+          list.push(x, y, d / 46, Math.max(0, 1 - d / reach), x * 12.9898 + y * 78.233, ((x * y) % 5) * .0004);
+        }
+        dots = new Float32Array(list);
+      };
+      // 밝기를 12단계로 묶어 단계마다 한 번씩 채움 (점마다 색을 바꾸지 않아 훨씬 가벼움)
+      const B = 12, buckets = Array.from({ length: B }, () => []), mintB = Array.from({ length: B }, () => []);
+      const draw = (t) => {
+        if (!dots) return;
+        cx.clearRect(0, 0, W, H);
+        for (let i = 0; i < B; i++) { buckets[i].length = 0; mintB[i].length = 0; }
+        const ph = t * .0013;
+        for (let i = 0; i < dots.length; i += 6) {
+          const fall = dots[i + 3], w = Math.sin(dots[i + 2] - ph), m = w > 0 ? (w ** 7) * fall : 0;
+          const a = Math.min(1, .035 + .03 * Math.sin(dots[i + 4] + t * dots[i + 5]) + m * .62 + fall * .05);
+          const k = Math.min(B - 1, Math.max(0, Math.round(a * (B - 1))));
+          (m > .15 ? mintB : buckets)[k].push(i);
+        }
+        for (const [set, col, sz] of [[buckets, 'rgb(238,242,239)', 1.2], [mintB, 'rgb(61,245,196)', 1.9]]) {
+          cx.fillStyle = col;
+          for (let k = 0; k < B; k++) {
+            const arr = set[k]; if (!arr.length) continue;
+            cx.globalAlpha = k / (B - 1);
+            cx.beginPath();
+            for (const i of arr) cx.rect(dots[i], dots[i + 1], sz, sz);
+            cx.fill();
+          }
+        }
+        cx.globalAlpha = 1;
+      };
+      const loop = (now) => { if (now - last > 32) { last = now; draw(now - t0); } if (on) raf = requestAnimationFrame(loop); };
+      const start = () => { if (on || reduce) return; on = true; raf = requestAnimationFrame(loop); };
+      const stop = () => { on = false; cancelAnimationFrame(raf); };
+      const refit = () => { fit(); if (!on) draw(1800); };
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(refit);
+      addEventListener('resize', refit);
+      new IntersectionObserver(([e]) => { e.isIntersecting && !document.hidden ? start() : stop(); }).observe(p2);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (p2.getBoundingClientRect().top < innerHeight && p2.getBoundingClientRect().bottom > 0) start(); });
+      addEventListener('pagehide', stop);
+    })();
+
+    // 10 체크리스트
+    const boxes = document.querySelectorAll('#checklist input');
+    const countEl = document.getElementById('check-count');
+    const msgEl = document.getElementById('check-msg');
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      const n = [...boxes].filter((x) => x.checked).length;
+      countEl.textContent = n;
+      const ok = n >= 3;
+      msgEl.textContent = ok ? '이 강의가 딱 맞습니다' : '3개 이상이면 이 강의가 맞습니다';
+      msgEl.classList.toggle('text-mint', ok);
+      msgEl.classList.toggle('text-fg-5', !ok);
+    }));
+
+    // 러닝 헤드: 지금 보고 있는 섹션 번호
+    const folio = document.getElementById('folio');
+    const order = ['hero','story','proof','desire','barrier','curriculum','teaching','one','philosophy','benefits','faq','apply'];
+    const folioIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) folio.textContent = String(order.indexOf(e.target.dataset.folio || e.target.id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    order.forEach((id) => folioIo.observe(document.getElementById(id)));
+    // 커리큘럼 앞 고정 문장은 원래 속하던 관리자 섹션(05) 번호로 표시
+    const leadPage = document.querySelector('.dz-turn-cur .dz-p1');
+    if (leadPage) { leadPage.dataset.folio = 'barrier'; folioIo.observe(leadPage); }
+
+    // 모바일 하단 고정 신청 바: 03 증명을 지나면 등장, 12 신청 섹션이 보이면 숨김
+    const sticky = document.getElementById('sticky-cta');
+    const proof = document.getElementById('proof');
+    const apply = document.getElementById('apply');
+    let pastProof = false, applyVisible = false;
+    const updateSticky = () => sticky.classList.toggle('show', pastProof && !applyVisible);
+    new IntersectionObserver(([e]) => { pastProof = !e.isIntersecting && e.boundingClientRect.top < 0; updateSticky(); }).observe(proof);
+    new IntersectionObserver(([e]) => { applyVisible = e.isIntersecting || e.boundingClientRect.top < 0; updateSticky(); }).observe(apply);
+  
+    // 01 메인 오른쪽 릴: 제목, 헤더, 아래 끝과 32px 이상 떨어질 수 없으면 CTA 아래로 내림
+    {
+      const stage = document.getElementById('hero');
+      const reelBox = stage.querySelector('.hx-reel');
+      const place = () => {
+        stage.classList.remove('reel-flow');
+        let fits = innerWidth >= 768;
+        if (fits) {
+          const r = reelBox.getBoundingClientRect();
+          const f = stage.querySelector('.hx-frame').getBoundingClientRect();
+          const textRight = el => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().right; };
+          const copyRight = Math.max(...[...stage.querySelectorAll('.hx-title .line, .hx-sub')].map(textRight), stage.querySelector('.hx-cta').getBoundingClientRect().right);
+          const navBottom = f.top + 68;
+          fits = r.left - copyRight >= 32 && r.top - navBottom >= 32 && f.bottom - r.bottom >= 32 && r.right <= innerWidth - 16;
+        }
+        stage.classList.toggle('reel-flow', !fits);
+        // 메인이 화면보다 길어지면, 아래 끝(릴)까지 다 보인 뒤에 멈추도록 sticky 기준을 올림
+        stage.style.top = Math.min(0, innerHeight - stage.offsetHeight) + 'px';
+      };
+      // reel.js 는 defer 로 늦게 등록되므로, 등록된 뒤 실제 크기로 다시 판정
+      customElements.whenDefined('seoul-reel').then(() => requestAnimationFrame(() => {
+        new ResizeObserver(place).observe(document.documentElement);
+        place();
+      }));
+    }
+    {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 02가 올라오는 동안 메인은 조금 작아지고 어두워짐. 02가 다 덮으면 상단 헤더 표시
+      const hdr = document.getElementById('site-header');
+      const story = document.getElementById('story');
+      const frame = document.querySelector('.hx-frame');
+      const dim = document.querySelector('.hx-dim');
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const top = story.getBoundingClientRect().top;
+        const t = Math.min(1, Math.max(0, 1 - top / innerHeight));
+        if (!still) { frame.style.transform = 'scale(' + (1 - 0.06 * t) + ')'; dim.style.opacity = (0.65 * t).toFixed(3); }
+        hdr.classList.toggle('show', top <= 68);
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    }
+  </script>
+</body>
+</html>

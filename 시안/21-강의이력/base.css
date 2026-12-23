@@ -1,0 +1,22 @@
+/* 강의 이력 시안 공통: 상세페이지 v2 토큰 그대로 */
+:root {
+  --font-body: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --c-ink: 10 10 10; --c-card: 20 20 20; --c-line: 38 38 38;
+  --c-fg: 238 242 239; --c-fg-2: 206 210 207; --c-fg-3: 163 167 164; --c-fg-4: 125 129 126; --c-fg-5: 88 92 89;
+  --c-mint: 61 245 196;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
+body { background: rgb(var(--c-ink)); color: rgb(var(--c-fg)); font-family: var(--font-body); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+img { display: block; max-width: 100%; }
+.mint { color: rgb(var(--c-mint)); }
+.mono { font-family: var(--font-mono); }
+.wrap { width: min(1112px, 100% - 48px); margin: 0 auto; }
+/* 앞뒤 섹션 흉내 (위치 확인용) */
+.ctx { padding: 40px 0; border-bottom: 1px solid rgb(var(--c-line)); color: rgb(var(--c-fg-5)); font-size: 14px; }
+.ctx + .ctx, section + .ctx { border-bottom: 0; border-top: 1px solid rgb(var(--c-line)); }
+.sec { padding: clamp(88px, 11vw, 144px) 0; }
+.h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.lead { margin-top: 20px; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.75; color: rgb(var(--c-fg-3)); }
+.cap { font-family: var(--font-mono); font-size: 12px; color: rgb(var(--c-fg-4)); }
